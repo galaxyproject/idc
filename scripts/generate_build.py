@@ -202,7 +202,7 @@ def build(
     For a chained request (``depends_on``): if ``reference_galaxy`` is given and
     the upstream database already exists in that Galaxy's data table, the existing
     entry is referenced directly (no upstream build step), after checking it
-    against the upstream request's pinned ``sha256``, if any (needs an admin key
+    against the upstream request's pinned ``sha256`` and ``seqcol``, if any (needs an admin key
     in ``$GALAXY_API_KEY``). Otherwise the upstream data manager is added as a
     step and rebuilt.
 
@@ -233,6 +233,7 @@ def build(
                 up_version,
                 expected_sha256=up_request.sha256,
                 api_key=os.environ.get("GALAXY_API_KEY"),
+                expected_seqcol=up_request.seqcol,
             )
             if reference_galaxy
             else None

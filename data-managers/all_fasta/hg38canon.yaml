@@ -48,4 +48,7 @@ params:
     handle_not_listed_selector: discard
 sha256:
   hg38canon.fa: 87b0ea46eefe6158fcdb7343980c5c9ea31f681c99a9c96bf2f6cbc64b86b335
+# The same file's sequences and names (refget fasta digest hg38canon.fa).
+seqcol:
+  hg38canon.fa: nDnCavW_mjqY22G9AfLUaY0diIFApk_O
 description: Human hg38 (UCSC), canonical chromosomes chr1-22, X, Y, M only

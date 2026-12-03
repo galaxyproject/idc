@@ -5,8 +5,12 @@ generation (+ gxformat2 validation), bundle-URL resolution from an invocation,
 and the CVMFS import command assembly / record idempotency. No Galaxy or
 toolshed access is required.
 """
+import gzip
+import hashlib
+import io
 import json
 import sys
+import urllib.parse
 from pathlib import Path
 
 import pytest
@@ -507,18 +511,17 @@ def test_chain_wiring_picks_the_branch_the_upstream_feeds():
 
 
 def test_served_upstream_is_referenced_only_if_its_files_match_the_pin(monkeypatch):
-    pinned = gb.load_request(SEEDS["hg38canon"])[0].sha256
     monkeypatch.setattr(cde, "fetch_table", lambda url, table: _ALL_FASTA_TABLE)
     monkeypatch.setenv("GALAXY_API_KEY", "k")
     request, dm, version = gb.load_request(SEEDS["rnastar"])
 
-    monkeypatch.setattr(cde, "entry_sha256", lambda url, table, value, key: dict(pinned))
+    monkeypatch.setattr(cde, "entry_digests", _served_hg38canon())
     workflow, job = gb.build(request, dm, version, reference_galaxy="http://g")
     assert list(workflow["steps"]) == ["rnastar_index2x_versioned"]
     assert job == {"all_fasta_source": "hg38canon"}
 
-    monkeypatch.setattr(cde, "entry_sha256", lambda url, table, value, key: {"hg38canon.fa": "0" * 64})
-    with pytest.raises(cde.ChecksumMismatch, match="same name but different files"):
+    monkeypatch.setattr(cde, "entry_digests", _served_hg38canon(seqcol="A" * 32))
+    with pytest.raises(cde.ChecksumMismatch, match="hg38canon.fa seqcol is A{32}"):
         gb.build(request, dm, version, reference_galaxy="http://g")
 
 
@@ -604,6 +607,74 @@ _ALL_FASTA_TABLE = {
     "columns": ["value", "dbkey", "name", "path"],
     "fields": [["hg38canon", "hg38", "Human (Homo sapiens) (b38): hg38 Canonical", "hg38canon.fa"]],
 }
+
+
+def _served_hg38canon(sha256=None, seqcol=None):
+    """An entry_digests stand-in: hg38canon.fa with the pinned digests unless told otherwise."""
+    request = gb.load_request(SEEDS["hg38canon"])[0]
+    digests = {
+        "sha256": sha256 or request.sha256["hg38canon.fa"],
+        "seqcol": seqcol or request.seqcol["hg38canon.fa"],
+    }
+
+    def entry_digests(url, table, value, key, seqcol_files=frozenset()):
+        assert seqcol_files == {"hg38canon.fa"}
+        return {"hg38canon.fa": digests}
+
+    return entry_digests
+
+
+TOY_FASTA = ">chr1\nACGTACGTAC\n>chr2\nGGGGCCCC\n"
+TOY_FASTA_WRAPPED = ">chr1\nACGT\nACGT\nAC\n\n>chr2\nGGGG\nCCCC\n"
+
+
+def _toy_seqcol(tmp_path) -> str:
+    fasta = tmp_path / "toy-reference.fa"
+    fasta.write_text(TOY_FASTA)
+    return cde.digest_fasta(str(fasta)).digest
+
+
+def _serve_files(monkeypatch, files: dict[str, bytes]):
+    """Stand in for Galaxy's admin data table file endpoints, serving ``files``."""
+
+    def get(url, api_key):
+        name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
+        if url.rsplit("/", 2)[-2] == "files":
+            return io.BytesIO(files[name])
+        return io.BytesIO(json.dumps({"files": dict.fromkeys(files, {})}).encode())
+
+    monkeypatch.setattr(cde, "_get", get)
+
+
+def test_seqcol_pin_matches_a_served_fasta_wrapped_and_compressed_differently(tmp_path, monkeypatch):
+    pinned = _toy_seqcol(tmp_path)
+    _serve_files(monkeypatch, {"toy.fa.gz": gzip.compress(TOY_FASTA_WRAPPED.encode())})
+    cde.verify_entry("http://g", "all_fasta", "toy", "k", seqcol={"toy.fa.gz": pinned})
+
+    # The bytes differ, so a sha256 pin of the original file does not match.
+    with pytest.raises(cde.ChecksumMismatch, match="toy.fa.gz sha256 is"):
+        cde.verify_entry(
+            "http://g", "all_fasta", "toy", "k", sha256={"toy.fa.gz": hashlib.sha256(TOY_FASTA.encode()).hexdigest()}
+        )
+
+
+def test_seqcol_pin_rejects_other_sequences_under_the_same_name(tmp_path, monkeypatch):
+    pinned = _toy_seqcol(tmp_path)
+    _serve_files(monkeypatch, {"toy.fa": TOY_FASTA.replace("GGGG", "GGGA").encode()})
+    with pytest.raises(cde.ChecksumMismatch, match=f"toy.fa seqcol is .*, expected {pinned}"):
+        cde.verify_entry("http://g", "all_fasta", "toy", "k", seqcol={"toy.fa": pinned})
+
+
+def test_a_served_fasta_gtars_cannot_read_is_unknown_not_a_mismatch(tmp_path, monkeypatch):
+    _serve_files(monkeypatch, {"toy.fa.gz": gzip.compress(TOY_FASTA.encode())[:-12]})
+    with pytest.raises(cde.CheckUnavailable, match="cannot compute the seqcol digest of toy.fa.gz"):
+        cde.verify_entry("http://g", "all_fasta", "toy", "k", seqcol={"toy.fa.gz": _toy_seqcol(tmp_path)})
+
+
+def test_seqcol_pins_must_be_seqcol_digests():
+    rm.Request(tool_id=MOTUS_GUID, data_tables=["t"], seqcol={"a.fa": "nDnCavW_mjqY22G9AfLUaY0diIFApk_O"})
+    with pytest.raises(ValueError, match="seqcol"):
+        rm.Request(tool_id=MOTUS_GUID, data_tables=["t"], seqcol={"a.fa": "0" * 64})
 
 
 def test_entry_exists_matches_exact_field_and_value_prefix():
@@ -1034,7 +1105,6 @@ def test_pinned_request_exists_only_if_the_served_files_match(tmp_path, monkeypa
     """A served entry under the request's name is "already built" only if its
     files have the pinned checksums; other content under that name fails the
     build selection instead of being skipped or rebuilt."""
-    pinned = gb.load_request(SEEDS["hg38canon"])[0].sha256
     monkeypatch.setattr(cde, "fetch_table", lambda url, table: _ALL_FASTA_TABLE)
     listing = _candidates(tmp_path, SEEDS["hg38canon"])
     argv = ["--from-file", listing, "--print-new", "--reference-galaxy", "http://g"]
@@ -1045,12 +1115,12 @@ def test_pinned_request_exists_only_if_the_served_files_match(tmp_path, monkeypa
     assert "needs an admin API key" in capsys.readouterr().err
 
     monkeypatch.setenv("GALAXY_API_KEY", "k")
-    monkeypatch.setattr(cde, "entry_sha256", lambda url, table, value, key: dict(pinned))
+    monkeypatch.setattr(cde, "entry_digests", _served_hg38canon())
     assert cde.main(argv) == 0
     out, err = capsys.readouterr()
     assert out == "" and "skip all_fasta/hg38canon" in err
 
-    monkeypatch.setattr(cde, "entry_sha256", lambda url, table, value, key: {"hg38canon.fa": "0" * 64})
+    monkeypatch.setattr(cde, "entry_digests", _served_hg38canon(sha256="0" * 64))
     assert cde.main(argv) == 1
     out, err = capsys.readouterr()
     assert out == "" and "::error:: all_fasta/hg38canon" in err and "different files" in err

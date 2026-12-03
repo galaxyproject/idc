@@ -39,7 +39,10 @@ served, so check
 
 A genome that is already served from outside the IDC still gets a request: the
 recipe that reproduces it, with the checksum of the FASTA the data manager
-writes. The build then uses the served copy only if it has that checksum.
+writes. The build then uses the served copy only if it has that checksum. Pin
+its `seqcol` digest too (`refget fasta digest <file>`): it identifies the
+sequences and their names, and it's what the RefgetStore and RefGenie know the
+genome by.
 [`data-managers/all_fasta/hg38canon.yaml`](https://github.com/galaxyproject/idc/blob/main/data-managers/all_fasta/hg38canon.yaml)
 reproduces the `hg38canon` served from `data.galaxyproject.org`: UCSC's hg38,
 cut down to the canonical chromosomes in karyotypic order by the custom sort.
@@ -80,7 +83,7 @@ recognise the result as `hg38canon`. `depends_on` wires the input; it does not
 set the downstream output identifier. Check each indexer's behavior rather
 than assuming all indexers use the same default.
 
-If the genome is already served (and matches its `sha256`, if pinned), the
+If the genome is already served (and matches its `sha256` and `seqcol`, if pinned), the
 build indexes that copy; otherwise it's fetched first, in the same workflow. A
 maintainer can have the genome fetched again anyway by running `build.yml` by
 hand with `rebuild_upstream` set:
@@ -102,6 +105,33 @@ another branch. For STAR it is
     "connect_param": "all_fasta_source",
 },
 ```
+
+## The RefgetStore
+
+The genomes in the IDC's `all_fasta` table are also in a
+[GA4GH RefgetStore](https://github.com/refgenie/refget/blob/master/docs/reference/refgetstore-format.md)
+at `/cvmfs/idc.galaxyproject.org/refget`: its sequences, 2-bit encoded and
+deduplicated across genomes, and their sequence collection digests. The publish
+job adds new genomes to it in the same transaction that imports them
+(`scripts/refget_store.py sync`). Each genome's alias is its `all_fasta` value,
+in the `galaxy_all_fasta` namespace, and its FHR metadata lists the
+`all_fasta` rows (value, dbkey, name, path) that hold those sequences. A row
+whose file is missing, isn't FASTA or holds no sequences is left out with a
+warning in the publish log rather than failing the publish.
+
+Anyone with the repository mounted can read it with `refget` or `gtars`, or
+serve it as the seqcol API:
+
+```bash
+pip install 'refget[seqcolapi]'
+refget store alias get -p /cvmfs/idc.galaxyproject.org/refget galaxy_all_fasta hg38canon
+refget store serve --path /cvmfs/idc.galaxyproject.org/refget
+```
+
+`python scripts/refget_store.py manifest --outdir <dir>`, run where the
+repository is mounted, describes the same genomes as a
+[RefGenie registry](https://github.com/refgenie/refgenie-registry) store
+(`sources.csv`), with the request each one was built from.
 
 ## genomes.yml and data_managers.yml
 

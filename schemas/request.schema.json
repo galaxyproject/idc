@@ -61,6 +61,23 @@
       "description": "Expected SHA-256 of the entry's files, keyed by file name as Galaxy lists them (GET /api/tool_data/<table>/fields/<value>). A served entry with the same name but other content is an error rather than this data.",
       "title": "Sha256"
     },
+    "seqcol": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "pattern": "^[A-Za-z0-9_-]{32}$",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Expected GA4GH sequence collection (seqcol) digest of the entry's FASTA files, keyed by file name as Galaxy lists them. Unlike sha256 it covers only the sequences, case-insensitively, and their names, so a served file of that name that is wrapped or compressed differently still matches, and so does one with other soft-masking. Compute it with `refget fasta digest <file>`.",
+      "title": "Seqcol"
+    },
     "description": {
       "anyOf": [
         {

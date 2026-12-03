@@ -54,7 +54,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install planemo "pydantic>=2" pyyaml jsonschema gxformat2
+        run: pip install planemo "pydantic>=2" pyyaml jsonschema gxformat2 "gtars==0.12.0"
 
       - name: Select requests to build
         env:
