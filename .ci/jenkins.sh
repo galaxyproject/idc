@@ -751,12 +751,20 @@ function sync_refget_store() {
     # GA4GH RefgetStore, inside the open transaction: every genome is in the
     # store from the publish that serves it, and the first run adds the genomes
     # already served.
+    # The requests and genomes.yml say where each genome came from, for its
+    # FHR metadata.
     local venv="${REMOTE_WORKDIR}/refget"
+    local sources=refget_sources.tar.gz
     log "Syncing the RefgetStore with all_fasta"
     copy_to scripts/refget_store.py
+    tar -czf "$sources" data-managers/all_fasta genomes.yml
+    copy_to "$sources"
+    rm -f "$sources"
+    exec_on tar -xzf "${REMOTE_WORKDIR}/${sources}" -C "${REMOTE_WORKDIR}"
     exec_on "$REMOTE_PYTHON" -m venv "$venv"
     exec_on "${venv}/bin/pip" install "'${GTARS}'" pyyaml
-    exec_on "TMPDIR='${REMOTE_WORKDIR}' ${venv}/bin/python3 ${REMOTE_WORKDIR}/refget_store.py --cvmfs-root '/cvmfs/${REPO}' sync"
+    exec_on "TMPDIR='${REMOTE_WORKDIR}' ${venv}/bin/python3 ${REMOTE_WORKDIR}/refget_store.py --cvmfs-root '/cvmfs/${REPO}' sync \
+        --requests '${REMOTE_WORKDIR}/data-managers' --genomes '${REMOTE_WORKDIR}/genomes.yml'"
 }
 
 

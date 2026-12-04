@@ -180,7 +180,8 @@ chain is imported once. `galaxy-import-data-bundle` moves the data under
 `/cvmfs/idc.galaxyproject.org/data/` and appends the `.loc` rows, the record
 marker is written. `refget_store.py sync` then adds every `all_fasta`
 genome that the RefgetStore at `/cvmfs/idc.galaxyproject.org/refget` doesn't
-have yet (see [Genomes](genome-indexing.md#the-refgetstore)), and the
+have yet (see [Genomes](genome-indexing.md#the-refgetstore)) and updates
+each genome's FHR metadata from its request, and the
 transaction is published, or aborted for a rehearsal.
 
 ### Cleaning up build histories

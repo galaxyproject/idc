@@ -114,8 +114,26 @@ at `/cvmfs/idc.galaxyproject.org/refget`: its sequences, 2-bit encoded and
 deduplicated across genomes, and their sequence collection digests. The publish
 job adds new genomes to it in the same transaction that imports them
 (`scripts/refget_store.py sync`). Each genome's alias is its `all_fasta` value,
-in the `galaxy_all_fasta` namespace, and its FHR metadata lists the
-`all_fasta` rows (value, dbkey, name, path) that hold those sequences. A row
+in the `galaxy_all_fasta` namespace.
+
+Each genome also has
+[FHR metadata](https://github.com/FAIR-bioHeaders/FHR-Specification), taken
+from the request that built it, or its `genomes.yml` entry for an older genome:
+
+| FHR field | from |
+|---|---|
+| `genome` | the dbkey |
+| `documentation` | the request's `description`, or the `.loc` name |
+| `assemblySource` | `UCSC` or `NCBI` |
+| `accessionID`, `version` | an NCBI accession and its page; `version` for a GCA_/GCF_ accession |
+| `relatedLink` | the UCSC downloads directory, or the URL the FASTA was fetched from |
+| `scholarlyArticle` | the request's `doi` |
+| `masking` | `soft-masked` when every file holding these sequences has lowercase bases |
+| `galaxy.all_fasta` | the `.loc` rows (value, dbkey, name, path) holding these sequences, each with its request and whether it's soft-masked |
+
+The seqcol digest ignores case, so it can't tell soft-masked from unmasked
+sequence; that is read from the file when it's added. Every publish brings the
+FHR metadata up to date with the requests, and writes it only when it changes. A row
 whose file is missing, isn't FASTA or holds no sequences is left out with a
 warning in the publish log rather than failing the publish.
 

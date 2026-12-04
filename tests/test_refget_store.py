@@ -44,13 +44,16 @@ def test_sync_adds_each_row_once_under_its_value(cvmfs):
     assert rs.collection_digest(store, "toy_chr1") not in (None, toy)
     # Both rows holding the toy sequences are in its metadata; the alias stays unique.
     fhr = store.get_fhr_metadata(toy).to_dict()
-    assert fhr["genome"] == "Toy genome"
+    assert fhr["genome"] == "toyDb"
+    assert fhr["documentation"] == "Toy genome"
+    assert "masking" not in fhr
     assert [row["value"] for row in fhr["galaxy"]["all_fasta"]] == ["toy", "toy_copy"]
     assert fhr["galaxy"]["all_fasta"][0] == {
         "value": "toy",
         "dbkey": "toyDb",
         "name": "Toy genome",
         "path": str(cvmfs / "data" / "toy.fa"),
+        "soft_masked": False,
     }
 
 
@@ -59,7 +62,7 @@ def test_sync_skips_rows_already_in_the_store(cvmfs, capsys):
     (cvmfs / "data" / "toy.fa").unlink()  # a second run must not read it again
     capsys.readouterr()
     assert rs.main(["--cvmfs-root", str(cvmfs), "sync"]) == 0
-    assert "0 added, 3 already there, 0 left out" in capsys.readouterr().out
+    assert "0 added, 3 already there, 0 left out; 0 descriptions updated" in capsys.readouterr().out
 
 
 def test_sync_warns_about_rows_without_a_file_and_adds_the_rest(cvmfs, capsys):
@@ -162,3 +165,109 @@ def test_manifest_takes_the_digest_a_request_pins_when_the_store_has_none(cvmfs,
     with open(outdir / "sources.csv", newline="") as fh:
         digests = {row["name"]: row["seqcol_digest"] for row in csv.DictReader(fh)}
     assert digests == {"toy": "P" * 32, "toy_copy": "", "toy_chr1": ""}
+
+
+def _sync(cvmfs, requests=None, genomes=None):
+    argv = ["--cvmfs-root", str(cvmfs), "sync"]
+    if requests is not None:
+        argv += ["--requests", str(requests)]
+    argv += ["--genomes", str(genomes if genomes is not None else cvmfs / "no-genomes.yml")]
+    assert rs.main(argv) == 0
+    return RefgetStore.open_local(str(cvmfs / "refget"))
+
+
+def _fhr(store, value):
+    return store.get_fhr_metadata(rs.collection_digest(store, value)).to_dict()
+
+
+def test_sync_describes_each_genome_from_its_request(cvmfs, tmp_path):
+    requests = tmp_path / "repo" / "data-managers"
+    (requests / "all_fasta").mkdir(parents=True)
+    (requests / "all_fasta" / "toy.yaml").write_text(
+        "params:\n"
+        "  reference_source:\n"
+        "    reference_source_selector: ncbi\n"
+        "    requested_identifier: GCF_000001405.40\n"
+        "description: The toy genome\n"
+        "doi: https://doi.org/10.1000/toy\n"
+    )
+    (requests / "all_fasta" / "toy_chr1.yaml").write_text(
+        "params:\n"
+        "  reference_source:\n"
+        "    reference_source_selector: ucsc\n"
+        "    requested_dbkey: toyDb\n"
+    )
+    store = _sync(cvmfs, requests)
+
+    fhr = _fhr(store, "toy")
+    assert {key: value for key, value in fhr.items() if key != "galaxy"} == {
+        "genome": "toyDb",
+        "documentation": "The toy genome",
+        "scholarlyArticle": "10.1000/toy",
+        "assemblySource": "NCBI",
+        "accessionID": {
+            "name": "GCF_000001405.40",
+            "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.40/",
+        },
+        "version": "40",
+    }
+    toy, toy_copy = fhr["galaxy"]["all_fasta"]
+    assert toy["request"] == f"{rs.REPO_URL}/data-managers/all_fasta/toy.yaml"
+    assert "request" not in toy_copy
+
+    chr1 = _fhr(store, "toy_chr1")
+    assert chr1["assemblySource"] == "UCSC"
+    assert chr1["relatedLink"] == ["https://hgdownload.soe.ucsc.edu/goldenPath/toyDb/bigZips/"]
+    assert chr1["documentation"] == "Toy chr1"
+
+
+def test_sync_rewrites_a_description_only_when_it_changes(cvmfs, tmp_path, capsys):
+    requests = tmp_path / "data-managers"
+    (requests / "all_fasta").mkdir(parents=True)
+    request = requests / "all_fasta" / "toy.yaml"
+    request.write_text("description: First\n")
+    _sync(cvmfs, requests)
+    store = _sync(cvmfs, requests)
+    assert "0 added, 3 already there, 0 left out; 0 descriptions updated" in capsys.readouterr().out
+
+    request.write_text("description: Second\nparams:\n  reference_source:\n    reference_source_selector: url\n"
+                       "    user_url: https://example.org/toy.fa.gz\n")
+    store = _sync(cvmfs, requests)
+    assert "1 descriptions updated" in capsys.readouterr().out
+    fhr = _fhr(store, "toy")
+    assert fhr["documentation"] == "Second"
+    assert fhr["relatedLink"] == ["https://example.org/toy.fa.gz"]
+    # Whether the file is soft-masked was found when it was added, and is kept.
+    assert fhr["galaxy"]["all_fasta"][0]["soft_masked"] is False
+
+
+def test_sync_describes_older_genomes_from_genomes_yml(cvmfs, tmp_path):
+    genomes = tmp_path / "genomes.yml"
+    genomes.write_text("genomes:\n  - id: toy_chr1\n    dbkey: toyDb\n    source: NC_021902\n    description:\n")
+    fhr = _fhr(_sync(cvmfs, tmp_path, genomes), "toy_chr1")
+    assert fhr["accessionID"] == {"name": "NC_021902", "url": "https://www.ncbi.nlm.nih.gov/nuccore/NC_021902"}
+    assert "version" not in fhr
+    assert fhr["documentation"] == "Toy chr1"
+
+
+def test_masking_is_soft_masked_only_when_every_copy_is(cvmfs, tmp_path):
+    data = cvmfs / "data"
+    (data / "toy.fa").write_text(TOY.replace("ACGTACGTAC", "ACGTacgtac"))
+    store = _sync(cvmfs, tmp_path)
+    fhr = _fhr(store, "toy")
+    assert [row["soft_masked"] for row in fhr["galaxy"]["all_fasta"]] == [True, False]
+    assert "masking" not in fhr  # the gzipped copy has no lowercase bases
+
+    (data / "lower.fa.gz").write_bytes(gzip.compress(b">chr1\nacgt\n"))
+    with open(cvmfs / "config" / "all_fasta.loc", "a") as loc:
+        loc.write(f"lower\tdb\tLower\t{data / 'lower.fa.gz'}\n")
+    assert _fhr(_sync(cvmfs, tmp_path), "lower")["masking"] == "soft-masked"
+
+
+def test_soft_masking_ignores_lowercase_headers(tmp_path):
+    fasta = tmp_path / "x.fa"
+    fasta.write_text(">chr1 lowercase description\nACGT\n>chr2\nNNNN")
+    assert rs.is_soft_masked(str(fasta)) is False
+    fasta.write_text(">chr1\nACGT\n>chr2\nNNNa")  # a last line without a newline still counts
+    assert rs.is_soft_masked(str(fasta)) is True
+    assert rs.is_soft_masked(str(tmp_path / "missing.fa")) is None
