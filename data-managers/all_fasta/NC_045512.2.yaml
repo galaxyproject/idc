@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# The SARS-CoV-2 reference genome (Wuhan-Hu-1, RefSeq NC_045512.2), with the
+# value, dbkey and name usegalaxy.eu serves it under, so workflows that select
+# it there work here unchanged. The data manager's NCBI source fetches the
+# record from togows.dbcls.jp, a mirror of NCBI nucleotide.
+tool_id: toolshed.g2.bx.psu.edu/repos/devteam/data_manager_fetch_genome_dbkeys_all_fasta/data_manager_fetch_genome_all_fasta_dbkey/0.0.6
+data_tables:
+  - all_fasta
+  - __dbkeys__
+params:
+  dbkey_source:
+    dbkey_source_selector: new
+    dbkey: NC_045512.2
+    dbkey_name: "SARS-CoV-2 isolate Wuhan-Hu-1, complete genome (NC_045512)"
+  reference_source:
+    reference_source_selector: ncbi
+    requested_identifier: NC_045512.2
+  sequence_id: NC_045512.2
+  sequence_name: "SARS-CoV-2 isolate Wuhan-Hu-1, complete genome (NC_045512)"
+# refget fasta digest of the record from togows and from NCBI efetch, which
+# differ only in a trailing newline (so no sha256 pin).
+seqcol:
+  NC_045512.2.fa: ZX-_iFFo51-WNS_Hcknt5irOhawoTaCG
+description: SARS-CoV-2 isolate Wuhan-Hu-1 reference genome (RefSeq NC_045512.2), 29,903 bp
