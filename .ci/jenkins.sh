@@ -753,11 +753,6 @@ function sync_refget_store() {
     # already served.
     # The requests and genomes.yml say where each genome came from, for its
     # FHR metadata.
-    #
-    # The store is extra: if gtars can't be installed here (it ships only
-    # manylinux_2_28 wheels, and is never built from source) or the sync
-    # fails, the data is still published and the next publish catches the
-    # store up. A sync that fails part way leaves the genomes it finished.
     local venv="${REMOTE_WORKDIR}/refget"
     local sources=refget_sources.tar.gz
     log "Syncing the RefgetStore with all_fasta"
@@ -766,15 +761,10 @@ function sync_refget_store() {
     copy_to "$sources"
     rm -f "$sources"
     exec_on tar -xzf "${REMOTE_WORKDIR}/${sources}" -C "${REMOTE_WORKDIR}"
-    if ! exec_on "$REMOTE_PYTHON" -m venv "$venv" \
-        || ! exec_on "${venv}/bin/pip" install --only-binary=:all: "'${GTARS}'" pyyaml; then
-        log_error "Cannot install ${GTARS} on ${REPO_STRATUM0}; publishing without updating the RefgetStore"
-        return 0
-    fi
-    if ! exec_on "TMPDIR='${REMOTE_WORKDIR}' ${venv}/bin/python3 ${REMOTE_WORKDIR}/refget_store.py --cvmfs-root '/cvmfs/${REPO}' sync \
-        --requests '${REMOTE_WORKDIR}/data-managers' --genomes '${REMOTE_WORKDIR}/genomes.yml'"; then
-        log_error "The RefgetStore sync failed; publishing the data anyway"
-    fi
+    exec_on "$REMOTE_PYTHON" -m venv "$venv"
+    exec_on "${venv}/bin/pip" install "'${GTARS}'" pyyaml
+    exec_on "TMPDIR='${REMOTE_WORKDIR}' ${venv}/bin/python3 ${REMOTE_WORKDIR}/refget_store.py --cvmfs-root '/cvmfs/${REPO}' sync \
+        --requests '${REMOTE_WORKDIR}/data-managers' --genomes '${REMOTE_WORKDIR}/genomes.yml'"
 }
 
 

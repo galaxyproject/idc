@@ -5,11 +5,7 @@ import sys
 from pathlib import Path
 
 import pytest
-
-# The RefgetStore is gtars' format, so there is nothing to test without it.
-gtars_refget = pytest.importorskip("gtars.refget")
-RefgetStore = gtars_refget.RefgetStore
-digest_fasta = gtars_refget.digest_fasta
+from gtars.refget import RefgetStore, digest_fasta
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))

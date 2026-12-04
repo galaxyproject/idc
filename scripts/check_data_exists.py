@@ -150,21 +150,12 @@ def verify_entry(
     sha256: dict[str, str] | None = None,
     seqcol: dict[str, str] | None = None,
 ) -> None:
-    """Raise ChecksumMismatch unless the served entry's files have the pinned digests.
-
-    Without gtars, a file pinned by both digests is checked by its sha256
-    alone: the same bytes have the same seqcol digest.
-    """
-    if seqcol and digest_fasta is None:
-        seqcol = {name: digest for name, digest in seqcol.items() if name not in (sha256 or {})}
-        if seqcol:
-            raise CheckUnavailable(
-                f"{table} entry {value!r} pins only a seqcol digest for {', '.join(sorted(seqcol))}, "
-                "which needs gtars (pip install gtars)"
-            )
+    """Raise ChecksumMismatch unless the served entry's files have the pinned digests."""
     pins = {kind: pinned for kind, pinned in (("sha256", sha256), ("seqcol", seqcol)) if pinned}
     if not pins:
         return
+    if seqcol and digest_fasta is None:
+        raise CheckUnavailable(f"{table} entry {value!r} has a pinned seqcol digest, which needs gtars (pip install gtars)")
     if not api_key:
         raise CheckUnavailable(
             f"{table} entry {value!r} must match its pinned {' and '.join(pins)} digests, "

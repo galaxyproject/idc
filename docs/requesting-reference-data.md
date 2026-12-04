@@ -101,9 +101,7 @@ against the served copy. A genome's FASTA can also be pinned with `seqcol`, its
 sequences and their names only, so a served file of the same name that is
 wrapped or compressed differently still counts. It ignores case, so it doesn't
 tell soft-masked sequence from unmasked; keep the `sha256` pin as well when the
-masking matters. Checking a `seqcol` pin needs `gtars` (installed in CI);
-without it, a file pinned by both is checked by its `sha256`, and one pinned by
-`seqcol` alone can't be checked.
+masking matters.
 
 Data without a version of its own, like whatever BLAST `nr` is on the day it's
 downloaded, gets a date: `nr_2026-09-21`, with a `description` saying what the
@@ -265,7 +263,7 @@ CI runs these on the PR, but running them first saves a round trip. In a
 virtualenv, from a checkout of this repository:
 
 ```bash
-pip install "pydantic>=2" pyyaml jsonschema gxformat2 pytest "gtars==0.12.0"  # gtars is optional
+pip install "pydantic>=2" pyyaml jsonschema gxformat2 pytest "gtars==0.12.0"
 
 python scripts/request_models.py <files>
 python scripts/generate_schema.py --check
