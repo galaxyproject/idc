@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install "pydantic>=2" pyyaml jsonschema gxformat2 pytest
+        run: pip install "pydantic>=2" pyyaml jsonschema gxformat2 pytest "gtars==0.12.0"
       - name: Lint request files
         # Includes checking each request's params against the data manager's
         # parameter schema (from schemas/request.schema.json, or fetched from

@@ -14,6 +14,7 @@ in [Publishing to CVMFS](cvmfs-publish-actions.md).
 | `scripts/generate_build.py` | turns a request into a gxformat2 data-manager-bundle workflow and a job file |
 | `scripts/check_data_exists.py` | asks a Galaxy's public data table API whether the data is already served |
 | `scripts/import_bundles.py`, `scripts/get_bundle_urls.py` | resolve a finished build's bundles and import them onto CVMFS |
+| `scripts/refget_store.py` | add the `all_fasta` genomes to the RefgetStore on CVMFS; describe them for RefGenie |
 | `.github/workflows/lint.yml` | lint, on pull requests |
 | `.github/workflows/build.yml` | build, on merge to `main` |
 | `.github/workflows/deploy.yml` | publish, started by a maintainer |
@@ -87,7 +88,11 @@ into a CVMFS transaction and aborts it, and whose summary shows what would be
 imported and what skipped. The real publish follows. Replacing an entry that's
 already published isn't automated; a maintainer comments out the `.loc` row and
 removes the data directory and the record marker in a Stratum 0 transaction,
-and the next publish imports the replacement.
+and the next publish imports the replacement. For a genome, they also remove
+its alias from the RefgetStore (`refget store alias rm -p
+/cvmfs/idc.galaxyproject.org/refget galaxy_all_fasta <value>`), or the store
+keeps the old sequences under that name. The old row then stays in the old
+collection's FHR metadata (`refget store fhr`) until it's edited out.
 
 ## End to end
 
@@ -173,8 +178,11 @@ Requests that already have a record marker are skipped, and so is a chain's
 upstream when it has one, so an upstream built both on its own and inside a
 chain is imported once. `galaxy-import-data-bundle` moves the data under
 `/cvmfs/idc.galaxyproject.org/data/` and appends the `.loc` rows, the record
-marker is written, and the transaction is published, or aborted for a
-rehearsal.
+marker is written. `refget_store.py sync` then adds every `all_fasta`
+genome that the RefgetStore at `/cvmfs/idc.galaxyproject.org/refget` doesn't
+have yet (see [Genomes](genome-indexing.md#the-refgetstore)) and updates
+each genome's FHR metadata from its request, and the
+transaction is published, or aborted for a rehearsal.
 
 ### Cleaning up build histories
 
