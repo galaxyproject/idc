@@ -136,6 +136,10 @@ sequence; that is read from the file when it's added. Every publish brings the
 FHR metadata up to date with the requests, and writes it only when it changes. A row
 whose file is missing, isn't FASTA or holds no sequences is left out with a
 warning in the publish log rather than failing the publish.
+The store is optional for publishing: if `gtars` can't be installed on the
+Stratum 0 (it ships only `manylinux_2_28` wheels, so it needs glibc 2.28 or
+newer) or the sync fails, the publish log says so and the data is published
+anyway; the next publish catches the store up.
 
 Anyone with the repository mounted can read it with `refget` or `gtars`, or
 serve it as the seqcol API:

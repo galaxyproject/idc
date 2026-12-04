@@ -27,6 +27,8 @@ import import_bundles as imp  # noqa: E402
 import request_models as rm  # noqa: E402
 import tool_schemas as tsch  # noqa: E402
 
+needs_gtars = pytest.mark.skipif(cde.digest_fasta is None, reason="seqcol digests need gtars")
+
 # Tool Shed parameter_request_schema responses, saved verbatim for every GUID the
 # seed requests use (tests/fixtures/tool_schemas/<owner>~<repo>~<tool>~<version>.json).
 FIXTURE_SCHEMAS = REPO_ROOT / "tests/fixtures/tool_schemas"
@@ -510,6 +512,7 @@ def test_chain_wiring_picks_the_branch_the_upstream_feeds():
     assert samestr["in"]["db_source|database"]["source"] == "metaphlan_database_versioned/out_file"
 
 
+@needs_gtars
 def test_served_upstream_is_referenced_only_if_its_files_match_the_pin(monkeypatch):
     monkeypatch.setattr(cde, "fetch_table", lambda url, table: _ALL_FASTA_TABLE)
     monkeypatch.setenv("GALAXY_API_KEY", "k")
@@ -618,7 +621,7 @@ def _served_hg38canon(sha256=None, seqcol=None):
     }
 
     def entry_digests(url, table, value, key, seqcol_files=frozenset()):
-        assert seqcol_files == {"hg38canon.fa"}
+        assert seqcol_files == ({"hg38canon.fa"} if cde.digest_fasta is not None else set())
         return {"hg38canon.fa": digests}
 
     return entry_digests
@@ -646,6 +649,7 @@ def _serve_files(monkeypatch, files: dict[str, bytes]):
     monkeypatch.setattr(cde, "_get", get)
 
 
+@needs_gtars
 def test_seqcol_pin_matches_a_served_fasta_wrapped_and_compressed_differently(tmp_path, monkeypatch):
     pinned = _toy_seqcol(tmp_path)
     _serve_files(monkeypatch, {"toy.fa.gz": gzip.compress(TOY_FASTA_WRAPPED.encode())})
@@ -658,6 +662,7 @@ def test_seqcol_pin_matches_a_served_fasta_wrapped_and_compressed_differently(tm
         )
 
 
+@needs_gtars
 def test_seqcol_pin_rejects_other_sequences_under_the_same_name(tmp_path, monkeypatch):
     pinned = _toy_seqcol(tmp_path)
     _serve_files(monkeypatch, {"toy.fa": TOY_FASTA.replace("GGGG", "GGGA").encode()})
@@ -665,10 +670,26 @@ def test_seqcol_pin_rejects_other_sequences_under_the_same_name(tmp_path, monkey
         cde.verify_entry("http://g", "all_fasta", "toy", "k", seqcol={"toy.fa": pinned})
 
 
+@needs_gtars
 def test_a_served_fasta_gtars_cannot_read_is_unknown_not_a_mismatch(tmp_path, monkeypatch):
     _serve_files(monkeypatch, {"toy.fa.gz": gzip.compress(TOY_FASTA.encode())[:-12]})
     with pytest.raises(cde.CheckUnavailable, match="cannot compute the seqcol digest of toy.fa.gz"):
         cde.verify_entry("http://g", "all_fasta", "toy", "k", seqcol={"toy.fa.gz": _toy_seqcol(tmp_path)})
+
+
+def test_without_gtars_a_file_pinned_by_both_digests_is_checked_by_sha256(monkeypatch):
+    monkeypatch.setattr(cde, "digest_fasta", None)
+    served = TOY_FASTA.encode()
+    _serve_files(monkeypatch, {"toy.fa": served})
+    sha256 = {"toy.fa": hashlib.sha256(served).hexdigest()}
+    cde.verify_entry("http://g", "all_fasta", "toy", "k", sha256=sha256, seqcol={"toy.fa": "P" * 32})
+
+    with pytest.raises(cde.ChecksumMismatch, match="toy.fa sha256 is"):
+        cde.verify_entry("http://g", "all_fasta", "toy", "k", sha256={"toy.fa": "0" * 64}, seqcol={"toy.fa": "P" * 32})
+
+    # Only gtars can check a file pinned by its seqcol digest alone.
+    with pytest.raises(cde.CheckUnavailable, match="pins only a seqcol digest for toy.fa, which needs gtars"):
+        cde.verify_entry("http://g", "all_fasta", "toy", "k", seqcol={"toy.fa": "P" * 32})
 
 
 def test_seqcol_pins_must_be_seqcol_digests():
