@@ -17835,6 +17835,12 @@
       "title": "DynamicModelForTool",
       "type": "object"
     },
+    "params__ufz__data_manager_phabox__phabox_build_database__2.2+galaxy0": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "phabox_build_database",
+      "type": "object"
+    },
     "params__ufz__virsorter_build_database__virsorter_build_database__2.2.4+galaxy2": {
       "additionalProperties": false,
       "properties": {},
@@ -19701,6 +19707,25 @@
         "properties": {
           "params": {
             "$ref": "#/$defs/params__scottx611x__data_manager_fetch_gene_annotation__gene_annotation_fetcher_data_manager__1.0.2"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tool_id": {
+            "const": "toolshed.g2.bx.psu.edu/repos/ufz/data_manager_phabox/phabox_build_database/2.2+galaxy0"
+          }
+        },
+        "required": [
+          "tool_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params__ufz__data_manager_phabox__phabox_build_database__2.2+galaxy0"
           }
         }
       }

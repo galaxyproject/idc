@@ -1,0 +1,9 @@
+{
+  "outputs": [
+    {
+      "name": "out_file",
+      "format": "data_manager_json",
+      "output_source": "intest"
+    }
+  ]
+}
