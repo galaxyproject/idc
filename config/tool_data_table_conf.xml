@@ -131,4 +131,8 @@
         <columns>value, name, model, lang, version, model_path</columns>
         <file path="/cvmfs/idc.galaxyproject.org/config/spacy_models.loc"/>
     </table>
+    <table name="ms2pip_models" comment_char="#" allow_duplicate_entries="False">
+        <columns>value, name, version, models, files, sha1, path</columns>
+        <file path="/cvmfs/idc.galaxyproject.org/config/ms2pip_models.loc"/>
+    </table>
 </tables>

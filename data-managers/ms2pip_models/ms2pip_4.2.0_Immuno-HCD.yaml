@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# MS2PIP fragmentation model Immuno-HCD (immunopeptidomics HCD, 972 MB), installed as one bundle by the
+# data_manager_ms2pip_models data manager. MS2PIP models have no version of their own;
+# the bundle is validated against the hash table of ms2pip 4.2.0.
+tool_id: toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/data_manager_ms2pip_models/1.0.0+galaxy0
+data_tables:
+  - ms2pip_models
+params:
+  model:
+    - Immuno-HCD
+description: MS2PIP fragmentation model Immuno-HCD (immunopeptidomics HCD) for ms2pip 4.2.0, as used by MS2Rescore
+doi: 10.1038/s41592-023-01877-0

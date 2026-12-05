@@ -2438,6 +2438,151 @@
       "title": "DynamicModelForTool",
       "type": "object"
     },
+    "params__galaxyp__data_manager_ms2pip_models__data_manager_ms2pip_models__1.0.0+galaxy0": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "const": "HCD2021",
+                    "type": "string"
+                  },
+                  {
+                    "const": "CID",
+                    "type": "string"
+                  },
+                  {
+                    "const": "CIDch2",
+                    "type": "string"
+                  },
+                  {
+                    "const": "TMT",
+                    "type": "string"
+                  },
+                  {
+                    "const": "iTRAQ",
+                    "type": "string"
+                  },
+                  {
+                    "const": "iTRAQphospho",
+                    "type": "string"
+                  },
+                  {
+                    "const": "TTOF5600",
+                    "type": "string"
+                  },
+                  {
+                    "const": "HCD2019",
+                    "type": "string"
+                  },
+                  {
+                    "const": "HCDch2",
+                    "type": "string"
+                  },
+                  {
+                    "const": "Immuno-HCD",
+                    "type": "string"
+                  },
+                  {
+                    "const": "CID-TMT",
+                    "type": "string"
+                  },
+                  {
+                    "const": "timsTOF2023",
+                    "type": "string"
+                  },
+                  {
+                    "const": "timsTOF2024",
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One bundle is installed per model. The HCD2021 model is 955 MB and Immuno-HCD is 972 MB; the others are under 70 MB.",
+          "gx_multiple": true,
+          "gx_options": [
+            {
+              "label": "HCD2021 (also selected by the tool as HCD), 955 MB",
+              "selected": false,
+              "value": "HCD2021"
+            },
+            {
+              "label": "CID, 7.9 MB",
+              "selected": false,
+              "value": "CID"
+            },
+            {
+              "label": "CID with charge-2 ions, 13.9 MB",
+              "selected": false,
+              "value": "CIDch2"
+            },
+            {
+              "label": "TMT, 6.5 MB",
+              "selected": false,
+              "value": "TMT"
+            },
+            {
+              "label": "iTRAQ, 14.7 MB",
+              "selected": false,
+              "value": "iTRAQ"
+            },
+            {
+              "label": "iTRAQ phospho, 13.1 MB",
+              "selected": false,
+              "value": "iTRAQphospho"
+            },
+            {
+              "label": "TripleTOF 5600, 3.7 MB",
+              "selected": false,
+              "value": "TTOF5600"
+            },
+            {
+              "label": "HCD 2019, 17.4 MB",
+              "selected": false,
+              "value": "HCD2019"
+            },
+            {
+              "label": "HCD with charge-2 ions, 27.9 MB",
+              "selected": false,
+              "value": "HCDch2"
+            },
+            {
+              "label": "Immuno-HCD, 972 MB",
+              "selected": false,
+              "value": "Immuno-HCD"
+            },
+            {
+              "label": "CID-TMT, 26.3 MB",
+              "selected": false,
+              "value": "CID-TMT"
+            },
+            {
+              "label": "timsTOF 2023, 35.5 MB",
+              "selected": false,
+              "value": "timsTOF2023"
+            },
+            {
+              "label": "timsTOF 2024, 67.2 MB",
+              "selected": false,
+              "value": "timsTOF2024"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "MS2PIP model(s) to install"
+        }
+      },
+      "title": "DynamicModelForTool",
+      "type": "object"
+    },
     "params__iuc__amrfinderplus_data_manager_build__data_manager_build_amrfinderplus__4.2.7+galaxy0": {
       "$defs": {
         "0": {
@@ -18200,6 +18345,25 @@
         "properties": {
           "params": {
             "$ref": "#/$defs/params__galaxyp__data_manager_eggnog_mapper_abspath__data_manager_eggnog_abspath__2.1.8+galaxy2.1.8"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tool_id": {
+            "const": "toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/data_manager_ms2pip_models/1.0.0+galaxy0"
+          }
+        },
+        "required": [
+          "tool_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params__galaxyp__data_manager_ms2pip_models__data_manager_ms2pip_models__1.0.0+galaxy0"
           }
         }
       }
