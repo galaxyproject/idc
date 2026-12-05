@@ -17,9 +17,12 @@ values, or its ``depends_on`` versions - equals any field of a row, or is the
 ``value`` column optionally followed by a ``-<suffix>`` (e.g. a build date).
 
 A name says nothing about content, so a request that pins its files' ``sha256``
-only counts as present if the matching entry's files have those checksums; one
-that doesn't is an error (``ChecksumMismatch``), not "absent". Reading an
-entry's files needs an admin API key, taken from ``$GALAXY_API_KEY``.
+or ``seqcol`` digests only counts as present if the matching entry's files have
+them; one that doesn't is an error (``ChecksumMismatch``), not "absent". The
+seqcol digest of a FASTA covers its sequences and their names only, so a copy
+wrapped or compressed differently still matches. Reading an entry's files needs
+an admin API key, taken from ``$GALAXY_API_KEY``, and checking a seqcol pin needs
+``gtars``.
 
 Usage::
 
@@ -33,12 +36,18 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 import urllib.parse
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 import yaml
+
+try:
+    from gtars.refget import digest_fasta
+except ImportError:
+    digest_fasta = None
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from request_models import (  # noqa: E402
@@ -92,36 +101,76 @@ def _get(url: str, api_key: str):
         raise CheckUnavailable(f"{url}: {exc}") from exc
 
 
-def entry_sha256(galaxy_url: str, table: str, value: str, api_key: str) -> dict[str, str]:
-    """SHA-256 of each file of the served entry ``value``, keyed by file name.
+def file_digests(stream, name: str, seqcol: bool = False) -> dict[str, str]:
+    """``{"sha256": ...}`` of a file read from ``stream``, plus ``"seqcol"`` if asked.
 
+    gtars digests a FASTA from a path, so for a seqcol digest the file is
+    spooled to a temporary file named like the original (gtars recognises gzip).
+    """
+    sha256 = hashlib.sha256()
+    if not seqcol:
+        while chunk := stream.read(CHUNK_SIZE):
+            sha256.update(chunk)
+        return {"sha256": sha256.hexdigest()}
+    try:
+        with tempfile.NamedTemporaryFile(suffix="".join(Path(name).suffixes)) as spool:
+            while chunk := stream.read(CHUNK_SIZE):
+                sha256.update(chunk)
+                spool.write(chunk)
+            spool.flush()
+            return {"sha256": sha256.hexdigest(), "seqcol": digest_fasta(spool.name).digest}
+    except OSError as exc:
+        # A full disk, a truncated download, or a file gtars can't parse as FASTA.
+        raise CheckUnavailable(f"cannot compute the seqcol digest of {name}: {exc}") from exc
+
+
+def entry_digests(
+    galaxy_url: str, table: str, value: str, api_key: str, seqcol_files: frozenset[str] = frozenset()
+) -> dict[str, dict[str, str]]:
+    """Digests of each file of the served entry ``value``, keyed by file name.
+
+    Every file gets a sha256; those in ``seqcol_files`` also a seqcol digest.
     Streams the files through Galaxy's admin-only data table file endpoint.
     """
     base = f"{galaxy_url.rstrip('/')}/api/tool_data/{table}/fields/{urllib.parse.quote(value, safe='')}"
     with _get(base, api_key) as resp:
         files = json.load(resp).get("files", {})
-    checksums = {}
+    digests = {}
     for name in files:
-        digest = hashlib.sha256()
         with _get(f"{base}/files/{urllib.parse.quote(name)}", api_key) as resp:
-            while chunk := resp.read(CHUNK_SIZE):
-                digest.update(chunk)
-        checksums[name] = digest.hexdigest()
-    return checksums
+            digests[name] = file_digests(resp, name, seqcol=name in seqcol_files)
+    return digests
 
 
-def verify_entry(galaxy_url: str, table: str, value: str, expected: dict[str, str], api_key: str | None) -> None:
-    """Raise ChecksumMismatch unless the served entry's files match ``expected``."""
+def verify_entry(
+    galaxy_url: str,
+    table: str,
+    value: str,
+    api_key: str | None,
+    sha256: dict[str, str] | None = None,
+    seqcol: dict[str, str] | None = None,
+) -> None:
+    """Raise ChecksumMismatch unless the served entry's files have the pinned digests."""
+    pins = {kind: pinned for kind, pinned in (("sha256", sha256), ("seqcol", seqcol)) if pinned}
+    if not pins:
+        return
+    if seqcol and digest_fasta is None:
+        raise CheckUnavailable(f"{table} entry {value!r} has a pinned seqcol digest, which needs gtars (pip install gtars)")
     if not api_key:
         raise CheckUnavailable(
-            f"{table} entry {value!r} must match pinned sha256 checksums, which needs an admin API key in $GALAXY_API_KEY"
+            f"{table} entry {value!r} must match its pinned {' and '.join(pins)} digests, "
+            "which needs an admin API key in $GALAXY_API_KEY"
         )
-    actual = entry_sha256(galaxy_url, table, value, api_key)
-    wrong = {name: actual.get(name, "missing") for name, digest in expected.items() if actual.get(name) != digest}
+    actual = entry_digests(galaxy_url, table, value, api_key, frozenset(seqcol or ()))
+    wrong = [
+        f"{name} {kind} is {actual.get(name, {}).get(kind, 'missing')}, expected {expected}"
+        for kind, pinned in pins.items()
+        for name, expected in pinned.items()
+        if actual.get(name, {}).get(kind) != expected
+    ]
     if wrong:
         raise ChecksumMismatch(
-            f"{table} entry {value!r} on {galaxy_url} has the same name but different files: "
-            + ", ".join(f"{name} is {digest}, expected {expected[name]}" for name, digest in wrong.items())
+            f"{table} entry {value!r} on {galaxy_url} has the same name but different files: " + ", ".join(wrong)
         )
 
 
@@ -154,6 +203,7 @@ def resolve_existing_value(
     version: str,
     expected_sha256: dict[str, str] | None = None,
     api_key: str | None = None,
+    expected_seqcol: dict[str, str] | None = None,
 ) -> str | None:
     """The data-table ``value`` for an existing entry of ``version``, else None.
 
@@ -161,15 +211,15 @@ def resolve_existing_value(
     SameStr build depends on) instead of rebuilding it. CheckUnavailable
     propagates: generating a workflow that silently rebuilds a multi-hour
     upstream database because the Galaxy was briefly unreachable is worse than
-    failing the build step. So does ChecksumMismatch if ``expected_sha256`` is
-    given and the entry's files don't match it.
+    failing the build step. So does ChecksumMismatch if ``expected_sha256`` or
+    ``expected_seqcol`` is given and the entry's files don't match it.
     """
     table_data = fetch_table(galaxy_url, table)
     if table_data is None:
         return None
     value = matching_value(table_data, {version})
-    if value is not None and expected_sha256:
-        verify_entry(galaxy_url, table, value, expected_sha256, api_key)
+    if value is not None:
+        verify_entry(galaxy_url, table, value, api_key, sha256=expected_sha256, seqcol=expected_seqcol)
     return value
 
 
@@ -178,8 +228,8 @@ def request_exists(request: Request, version: str, galaxy_url: str, api_key: str
 
     Raises CheckUnavailable if a table could not be queried and no other table
     gave a positive answer - "we could not tell" must not pass for "not there".
-    Raises ChecksumMismatch if the request pins ``sha256`` and the entry found
-    under its name has other files.
+    Raises ChecksumMismatch if the request pins ``sha256`` or ``seqcol`` and the
+    entry found under its name has other files.
     """
     candidates = identity_strings(request, version)
     unavailable: list[str] = []
@@ -201,8 +251,7 @@ def request_exists(request: Request, version: str, galaxy_url: str, api_key: str
             continue
         value = matching_value(table_data, candidates)
         if value is not None:
-            if request.sha256:
-                verify_entry(galaxy_url, table, value, request.sha256, api_key)
+            verify_entry(galaxy_url, table, value, api_key, sha256=request.sha256, seqcol=request.seqcol)
             return True
     if unavailable:
         raise CheckUnavailable("; ".join(unavailable))

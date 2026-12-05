@@ -61,6 +61,23 @@
       "description": "Expected SHA-256 of the entry's files, keyed by file name as Galaxy lists them (GET /api/tool_data/<table>/fields/<value>). A served entry with the same name but other content is an error rather than this data.",
       "title": "Sha256"
     },
+    "seqcol": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "pattern": "^[A-Za-z0-9_-]{32}$",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Expected GA4GH sequence collection (seqcol) digest of the entry's FASTA files, keyed by file name as Galaxy lists them. Unlike sha256 it covers only the sequences, case-insensitively, and their names, so a served file of that name that is wrapped or compressed differently still matches, and so does one with other soft-masking. Compute it with `refget fasta digest <file>`.",
+      "title": "Seqcol"
+    },
     "description": {
       "anyOf": [
         {
@@ -9286,92 +9303,6 @@
       "title": "DynamicModelForTool",
       "type": "object"
     },
-    "params__iuc__data_manager_gtdbtk_database_installer__gtdbtk_database_installer__232+galaxy0": {
-      "additionalProperties": false,
-      "properties": {
-        "meta": {
-          "default": null,
-          "gx_type": "gx_boolean",
-          "title": "Only store GTDBTK metadata in a dedicated data table.",
-          "type": "boolean"
-        },
-        "release": {
-          "anyOf": [
-            {
-              "const": "202",
-              "type": "string"
-            },
-            {
-              "const": "207",
-              "type": "string"
-            },
-            {
-              "const": "214",
-              "type": "string"
-            },
-            {
-              "const": "220",
-              "type": "string"
-            },
-            {
-              "const": "226",
-              "type": "string"
-            },
-            {
-              "const": "232",
-              "type": "string"
-            },
-            {
-              "const": "mocked_232",
-              "type": "string"
-            }
-          ],
-          "default": null,
-          "gx_multiple": false,
-          "gx_options": [
-            {
-              "label": "202",
-              "selected": false,
-              "value": "202"
-            },
-            {
-              "label": "207",
-              "selected": false,
-              "value": "207"
-            },
-            {
-              "label": "214",
-              "selected": false,
-              "value": "214"
-            },
-            {
-              "label": "220",
-              "selected": false,
-              "value": "220"
-            },
-            {
-              "label": "226",
-              "selected": false,
-              "value": "226"
-            },
-            {
-              "label": "232",
-              "selected": true,
-              "value": "232"
-            },
-            {
-              "label": "mocked DB (232)",
-              "selected": false,
-              "value": "mocked_232"
-            }
-          ],
-          "gx_type": "gx_select",
-          "title": "GTDB Release"
-        }
-      },
-      "title": "DynamicModelForTool",
-      "type": "object"
-    },
     "params__iuc__data_manager_gtdbtk_database_installer__gtdbtk_database_installer__232+galaxy1": {
       "additionalProperties": false,
       "properties": {
@@ -15400,6 +15331,70 @@
       "title": "DynamicModelForTool",
       "type": "object"
     },
+    "params__iuc__data_manager_savont_dbs__data_manager_savont_dbs__0.9.0+galaxy0": {
+      "additionalProperties": false,
+      "properties": {
+        "dbs": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "const": "emu-1",
+                    "type": "string"
+                  },
+                  {
+                    "const": "silva-138.2",
+                    "type": "string"
+                  },
+                  {
+                    "const": "greengenes2-2024.09",
+                    "type": "string"
+                  },
+                  {
+                    "const": "unite-10.0",
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Select one or more Savont reference databases. Each database is downloaded to its own directory and can be used with the Savont classify and Savont SINTAX tools.",
+          "gx_multiple": true,
+          "gx_options": [
+            {
+              "label": "EMU 16S rRNA reference database (emu-1)",
+              "selected": true,
+              "value": "emu-1"
+            },
+            {
+              "label": "SILVA 16S rRNA reference database (v138.2)",
+              "selected": false,
+              "value": "silva-138.2"
+            },
+            {
+              "label": "GreenGenes2 16S rRNA reference database (2024.09)",
+              "selected": false,
+              "value": "greengenes2-2024.09"
+            },
+            {
+              "label": "UNITE ITS reference database (v10.0)",
+              "selected": false,
+              "value": "unite-10.0"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Reference databases to download"
+        }
+      },
+      "title": "DynamicModelForTool",
+      "type": "object"
+    },
     "params__iuc__data_manager_selection_background__data_manager_selection_background__1.0.4": {
       "$defs": {
         "ConditionalType": {
@@ -15692,6 +15687,678 @@
           ],
           "gx_test_label": "Source for dbNSFP file",
           "gx_type": "gx_conditional"
+        }
+      },
+      "title": "DynamicModelForTool",
+      "type": "object"
+    },
+    "params__iuc__data_manager_spacy_models__data_manager_spacy_models__3.8.11+galaxy0": {
+      "$defs": {
+        "Section_standard": {
+          "additionalProperties": false,
+          "properties": {
+            "models": {
+              "anyOf": [
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "const": "en_core_web_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "en_core_web_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "en_core_web_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "en_core_web_trf",
+                        "type": "string"
+                      },
+                      {
+                        "const": "es_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "es_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "es_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "de_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "de_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "de_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "fr_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "fr_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "fr_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "zh_core_web_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "zh_core_web_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "zh_core_web_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ja_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ja_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ja_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "pt_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "pt_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "pt_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "it_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "it_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "it_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "nl_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "nl_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "nl_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "el_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "el_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "el_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "pl_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "pl_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "pl_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "nb_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "nb_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "nb_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "lt_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "lt_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "lt_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "da_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "da_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "da_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "sv_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "sv_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "sv_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ro_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ro_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ro_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ca_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ca_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ca_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "fi_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "fi_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "fi_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "hr_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "hr_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "hr_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ko_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ko_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ko_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "mk_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "mk_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "mk_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ru_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ru_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "ru_core_news_lg",
+                        "type": "string"
+                      },
+                      {
+                        "const": "uk_core_news_sm",
+                        "type": "string"
+                      },
+                      {
+                        "const": "uk_core_news_md",
+                        "type": "string"
+                      },
+                      {
+                        "const": "uk_core_news_lg",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Select one or more models to install. Each is downloaded as a model wheel, extracted, and registered in the spacy_models data table. Large (lg) and transformer (trf) models are several hundred MB and can take a few minutes each.",
+              "gx_multiple": true,
+              "gx_options": [
+                {
+                  "label": "English (small) - en_core_web_sm",
+                  "selected": false,
+                  "value": "en_core_web_sm"
+                },
+                {
+                  "label": "English (medium) - en_core_web_md",
+                  "selected": false,
+                  "value": "en_core_web_md"
+                },
+                {
+                  "label": "English (large) - en_core_web_lg",
+                  "selected": false,
+                  "value": "en_core_web_lg"
+                },
+                {
+                  "label": "English (transformer) - en_core_web_trf",
+                  "selected": false,
+                  "value": "en_core_web_trf"
+                },
+                {
+                  "label": "Spanish (small) - es_core_news_sm",
+                  "selected": false,
+                  "value": "es_core_news_sm"
+                },
+                {
+                  "label": "Spanish (medium) - es_core_news_md",
+                  "selected": false,
+                  "value": "es_core_news_md"
+                },
+                {
+                  "label": "Spanish (large) - es_core_news_lg",
+                  "selected": false,
+                  "value": "es_core_news_lg"
+                },
+                {
+                  "label": "German (small) - de_core_news_sm",
+                  "selected": false,
+                  "value": "de_core_news_sm"
+                },
+                {
+                  "label": "German (medium) - de_core_news_md",
+                  "selected": false,
+                  "value": "de_core_news_md"
+                },
+                {
+                  "label": "German (large) - de_core_news_lg",
+                  "selected": false,
+                  "value": "de_core_news_lg"
+                },
+                {
+                  "label": "French (small) - fr_core_news_sm",
+                  "selected": false,
+                  "value": "fr_core_news_sm"
+                },
+                {
+                  "label": "French (medium) - fr_core_news_md",
+                  "selected": false,
+                  "value": "fr_core_news_md"
+                },
+                {
+                  "label": "French (large) - fr_core_news_lg",
+                  "selected": false,
+                  "value": "fr_core_news_lg"
+                },
+                {
+                  "label": "Chinese (small) - zh_core_web_sm",
+                  "selected": false,
+                  "value": "zh_core_web_sm"
+                },
+                {
+                  "label": "Chinese (medium) - zh_core_web_md",
+                  "selected": false,
+                  "value": "zh_core_web_md"
+                },
+                {
+                  "label": "Chinese (large) - zh_core_web_lg",
+                  "selected": false,
+                  "value": "zh_core_web_lg"
+                },
+                {
+                  "label": "Japanese (small) - ja_core_news_sm",
+                  "selected": false,
+                  "value": "ja_core_news_sm"
+                },
+                {
+                  "label": "Japanese (medium) - ja_core_news_md",
+                  "selected": false,
+                  "value": "ja_core_news_md"
+                },
+                {
+                  "label": "Japanese (large) - ja_core_news_lg",
+                  "selected": false,
+                  "value": "ja_core_news_lg"
+                },
+                {
+                  "label": "Portuguese (small) - pt_core_news_sm",
+                  "selected": false,
+                  "value": "pt_core_news_sm"
+                },
+                {
+                  "label": "Portuguese (medium) - pt_core_news_md",
+                  "selected": false,
+                  "value": "pt_core_news_md"
+                },
+                {
+                  "label": "Portuguese (large) - pt_core_news_lg",
+                  "selected": false,
+                  "value": "pt_core_news_lg"
+                },
+                {
+                  "label": "Italian (small) - it_core_news_sm",
+                  "selected": false,
+                  "value": "it_core_news_sm"
+                },
+                {
+                  "label": "Italian (medium) - it_core_news_md",
+                  "selected": false,
+                  "value": "it_core_news_md"
+                },
+                {
+                  "label": "Italian (large) - it_core_news_lg",
+                  "selected": false,
+                  "value": "it_core_news_lg"
+                },
+                {
+                  "label": "Dutch (small) - nl_core_news_sm",
+                  "selected": false,
+                  "value": "nl_core_news_sm"
+                },
+                {
+                  "label": "Dutch (medium) - nl_core_news_md",
+                  "selected": false,
+                  "value": "nl_core_news_md"
+                },
+                {
+                  "label": "Dutch (large) - nl_core_news_lg",
+                  "selected": false,
+                  "value": "nl_core_news_lg"
+                },
+                {
+                  "label": "Greek (small) - el_core_news_sm",
+                  "selected": false,
+                  "value": "el_core_news_sm"
+                },
+                {
+                  "label": "Greek (medium) - el_core_news_md",
+                  "selected": false,
+                  "value": "el_core_news_md"
+                },
+                {
+                  "label": "Greek (large) - el_core_news_lg",
+                  "selected": false,
+                  "value": "el_core_news_lg"
+                },
+                {
+                  "label": "Polish (small) - pl_core_news_sm",
+                  "selected": false,
+                  "value": "pl_core_news_sm"
+                },
+                {
+                  "label": "Polish (medium) - pl_core_news_md",
+                  "selected": false,
+                  "value": "pl_core_news_md"
+                },
+                {
+                  "label": "Polish (large) - pl_core_news_lg",
+                  "selected": false,
+                  "value": "pl_core_news_lg"
+                },
+                {
+                  "label": "Norwegian Bokm\u00e5l (small) - nb_core_news_sm",
+                  "selected": false,
+                  "value": "nb_core_news_sm"
+                },
+                {
+                  "label": "Norwegian Bokm\u00e5l (medium) - nb_core_news_md",
+                  "selected": false,
+                  "value": "nb_core_news_md"
+                },
+                {
+                  "label": "Norwegian Bokm\u00e5l (large) - nb_core_news_lg",
+                  "selected": false,
+                  "value": "nb_core_news_lg"
+                },
+                {
+                  "label": "Lithuanian (small) - lt_core_news_sm",
+                  "selected": false,
+                  "value": "lt_core_news_sm"
+                },
+                {
+                  "label": "Lithuanian (medium) - lt_core_news_md",
+                  "selected": false,
+                  "value": "lt_core_news_md"
+                },
+                {
+                  "label": "Lithuanian (large) - lt_core_news_lg",
+                  "selected": false,
+                  "value": "lt_core_news_lg"
+                },
+                {
+                  "label": "Danish (small) - da_core_news_sm",
+                  "selected": false,
+                  "value": "da_core_news_sm"
+                },
+                {
+                  "label": "Danish (medium) - da_core_news_md",
+                  "selected": false,
+                  "value": "da_core_news_md"
+                },
+                {
+                  "label": "Danish (large) - da_core_news_lg",
+                  "selected": false,
+                  "value": "da_core_news_lg"
+                },
+                {
+                  "label": "Swedish (small) - sv_core_news_sm",
+                  "selected": false,
+                  "value": "sv_core_news_sm"
+                },
+                {
+                  "label": "Swedish (medium) - sv_core_news_md",
+                  "selected": false,
+                  "value": "sv_core_news_md"
+                },
+                {
+                  "label": "Swedish (large) - sv_core_news_lg",
+                  "selected": false,
+                  "value": "sv_core_news_lg"
+                },
+                {
+                  "label": "Romanian (small) - ro_core_news_sm",
+                  "selected": false,
+                  "value": "ro_core_news_sm"
+                },
+                {
+                  "label": "Romanian (medium) - ro_core_news_md",
+                  "selected": false,
+                  "value": "ro_core_news_md"
+                },
+                {
+                  "label": "Romanian (large) - ro_core_news_lg",
+                  "selected": false,
+                  "value": "ro_core_news_lg"
+                },
+                {
+                  "label": "Catalan (small) - ca_core_news_sm",
+                  "selected": false,
+                  "value": "ca_core_news_sm"
+                },
+                {
+                  "label": "Catalan (medium) - ca_core_news_md",
+                  "selected": false,
+                  "value": "ca_core_news_md"
+                },
+                {
+                  "label": "Catalan (large) - ca_core_news_lg",
+                  "selected": false,
+                  "value": "ca_core_news_lg"
+                },
+                {
+                  "label": "Finnish (small) - fi_core_news_sm",
+                  "selected": false,
+                  "value": "fi_core_news_sm"
+                },
+                {
+                  "label": "Finnish (medium) - fi_core_news_md",
+                  "selected": false,
+                  "value": "fi_core_news_md"
+                },
+                {
+                  "label": "Finnish (large) - fi_core_news_lg",
+                  "selected": false,
+                  "value": "fi_core_news_lg"
+                },
+                {
+                  "label": "Croatian (small) - hr_core_news_sm",
+                  "selected": false,
+                  "value": "hr_core_news_sm"
+                },
+                {
+                  "label": "Croatian (medium) - hr_core_news_md",
+                  "selected": false,
+                  "value": "hr_core_news_md"
+                },
+                {
+                  "label": "Croatian (large) - hr_core_news_lg",
+                  "selected": false,
+                  "value": "hr_core_news_lg"
+                },
+                {
+                  "label": "Korean (small) - ko_core_news_sm",
+                  "selected": false,
+                  "value": "ko_core_news_sm"
+                },
+                {
+                  "label": "Korean (medium) - ko_core_news_md",
+                  "selected": false,
+                  "value": "ko_core_news_md"
+                },
+                {
+                  "label": "Korean (large) - ko_core_news_lg",
+                  "selected": false,
+                  "value": "ko_core_news_lg"
+                },
+                {
+                  "label": "Macedonian (small) - mk_core_news_sm",
+                  "selected": false,
+                  "value": "mk_core_news_sm"
+                },
+                {
+                  "label": "Macedonian (medium) - mk_core_news_md",
+                  "selected": false,
+                  "value": "mk_core_news_md"
+                },
+                {
+                  "label": "Macedonian (large) - mk_core_news_lg",
+                  "selected": false,
+                  "value": "mk_core_news_lg"
+                },
+                {
+                  "label": "Russian (small) - ru_core_news_sm",
+                  "selected": false,
+                  "value": "ru_core_news_sm"
+                },
+                {
+                  "label": "Russian (medium) - ru_core_news_md",
+                  "selected": false,
+                  "value": "ru_core_news_md"
+                },
+                {
+                  "label": "Russian (large) - ru_core_news_lg",
+                  "selected": false,
+                  "value": "ru_core_news_lg"
+                },
+                {
+                  "label": "Ukrainian (small) - uk_core_news_sm",
+                  "selected": false,
+                  "value": "uk_core_news_sm"
+                },
+                {
+                  "label": "Ukrainian (medium) - uk_core_news_md",
+                  "selected": false,
+                  "value": "uk_core_news_md"
+                },
+                {
+                  "label": "Ukrainian (large) - uk_core_news_lg",
+                  "selected": false,
+                  "value": "uk_core_news_lg"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "spaCy Models"
+            }
+          },
+          "title": "Section_standard",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "standard": {
+          "$ref": "#/$defs/params__iuc__data_manager_spacy_models__data_manager_spacy_models__3.8.11+galaxy0/$defs/Section_standard",
+          "default": null,
+          "gx_type": "gx_section"
         }
       },
       "title": "DynamicModelForTool",
@@ -16203,7 +16870,7 @@
       "title": "DynamicModelForTool",
       "type": "object"
     },
-    "params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3": {
+    "params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4": {
       "$defs": {
         "When_GTFselect___absent": {
           "additionalProperties": false,
@@ -16316,42 +16983,42 @@
         "galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__1": {
           "oneOf": [
             {
-              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_GTFselect_withGTF"
+              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_GTFselect_withGTF"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_GTFselect_withoutGTF"
+              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_GTFselect_withoutGTF"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_GTFselect___absent"
+              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_GTFselect___absent"
             }
           ],
           "title": "ConditionalType",
           "discriminator": {
             "propertyName": "GTFselect",
             "mapping": {
-              "withGTF": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_GTFselect_withGTF",
-              "withoutGTF": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_GTFselect_withoutGTF"
+              "withGTF": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_GTFselect_withGTF",
+              "withoutGTF": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_GTFselect_withoutGTF"
             }
           }
         },
         "galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__2": {
           "oneOf": [
             {
-              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_advanced_options_selector_default"
+              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_advanced_options_selector_default"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_advanced_options_selector___absent"
+              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_advanced_options_selector___absent"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_advanced_options_selector_advanced"
+              "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_advanced_options_selector_advanced"
             }
           ],
           "title": "ConditionalType",
           "discriminator": {
             "propertyName": "advanced_options_selector",
             "mapping": {
-              "default": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_advanced_options_selector_default",
-              "advanced": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/When_advanced_options_selector_advanced"
+              "default": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_advanced_options_selector_default",
+              "advanced": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/When_advanced_options_selector_advanced"
             }
           }
         }
@@ -16381,7 +17048,7 @@
           "title": "Informative name for sequence index"
         },
         "GTFconditional": {
-          "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__1",
+          "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__1",
           "default": null,
           "gx_options": [
             {
@@ -16414,7 +17081,7 @@
           "type": "boolean"
         },
         "advanced_options": {
-          "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3/$defs/galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__2",
+          "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4/$defs/galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__2",
           "default": null,
           "gx_options": [
             {
@@ -18060,25 +18727,6 @@
       "if": {
         "properties": {
           "tool_id": {
-            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_gtdbtk_database_installer/gtdbtk_database_installer/232+galaxy0"
-          }
-        },
-        "required": [
-          "tool_id"
-        ]
-      },
-      "then": {
-        "properties": {
-          "params": {
-            "$ref": "#/$defs/params__iuc__data_manager_gtdbtk_database_installer__gtdbtk_database_installer__232+galaxy0"
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "tool_id": {
             "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_gtdbtk_database_installer/gtdbtk_database_installer/232+galaxy1"
           }
         },
@@ -18725,6 +19373,25 @@
       "if": {
         "properties": {
           "tool_id": {
+            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_savont_dbs/data_manager_savont_dbs/0.9.0+galaxy0"
+          }
+        },
+        "required": [
+          "tool_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params__iuc__data_manager_savont_dbs__data_manager_savont_dbs__0.9.0+galaxy0"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tool_id": {
             "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_selection_background/data_manager_selection_background/1.0.4"
           }
         },
@@ -18820,6 +19487,25 @@
       "if": {
         "properties": {
           "tool_id": {
+            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_spacy_models/data_manager_spacy_models/3.8.11+galaxy0"
+          }
+        },
+        "required": [
+          "tool_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params__iuc__data_manager_spacy_models__data_manager_spacy_models__3.8.11+galaxy0"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tool_id": {
             "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_stanza_models/data_manager_stanza_models/1.14.0+galaxy1"
           }
         },
@@ -18839,7 +19525,7 @@
       "if": {
         "properties": {
           "tool_id": {
-            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_star_index_builder/rna_star_index_builder_data_manager/2.7.4a+galaxy3"
+            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_star_index_builder/rna_star_index_builder_data_manager/2.7.4a+galaxy4"
           }
         },
         "required": [
@@ -18849,7 +19535,7 @@
       "then": {
         "properties": {
           "params": {
-            "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy3"
+            "$ref": "#/$defs/params__iuc__data_manager_star_index_builder__rna_star_index_builder_data_manager__2.7.4a+galaxy4"
           }
         }
       }

@@ -95,7 +95,13 @@ from outside the IDC (for example a genome on `data.galaxyproject.org`), pin its
 files with `sha256`: the build then counts the served entry as this request only
 if its files have those checksums, and fails if they don't. Compute the
 checksums from the data your recipe produces; a maintainer can check them
-against the served copy.
+against the served copy. A genome's FASTA can also be pinned with `seqcol`, its
+[GA4GH sequence collection](https://ga4gh.github.io/refget/seqcols/) digest
+(`pip install refget`, then `refget fasta digest <file>`). It covers the
+sequences and their names only, so a served file of the same name that is
+wrapped or compressed differently still counts. It ignores case, so it doesn't
+tell soft-masked sequence from unmasked; keep the `sha256` pin as well when the
+masking matters.
 
 Data without a version of its own, like whatever BLAST `nr` is on the day it's
 downloaded, gets a date: `nr_2026-09-21`, with a `description` saying what the
@@ -199,6 +205,7 @@ entry added in the same PR, and the lint says so.
 | `params` | no | the tool's parameters for this build |
 | `depends_on` | no | `{upstream_table: upstream_version}` for a database built from another |
 | `sha256` | no | `{file name: sha256}` of the entry's files, required in practice when the data is already served from outside the IDC |
+| `seqcol` | no | `{file name: seqcol digest}` of the entry's FASTA files, which matches the sequences whatever the file's layout |
 | `description` | no | what the data is, for reviewers and the catalog |
 | `doi` | no | DOI of the publication or dataset |
 
@@ -256,7 +263,7 @@ CI runs these on the PR, but running them first saves a round trip. In a
 virtualenv, from a checkout of this repository:
 
 ```bash
-pip install "pydantic>=2" pyyaml jsonschema gxformat2 pytest
+pip install "pydantic>=2" pyyaml jsonschema gxformat2 pytest "gtars==0.12.0"
 
 python scripts/request_models.py <files>
 python scripts/generate_schema.py --check
@@ -442,11 +449,12 @@ in use, and `python scripts/generate_schema.py --refresh` picks that up.
 **The lint warns that my data already exists.** It's already served from some
 source. If the existing entry is wrong or should move into the IDC, say so on
 the PR; replacing an entry is done by hand by a maintainer. For a request that
-pins `sha256`, the lint can't read the served files (that needs an admin key),
-so it says it can't tell; the build checks them.
+pins `sha256` or `seqcol`, the lint can't read the served files (that needs an
+admin key), so it says it can't tell; the build checks them.
 
 **The build fails with "has the same name but different files".** An entry with
-the request's name is served, but its files don't have the pinned checksums. Use
+the request's name is served, but its files don't have the pinned checksums or
+seqcol digests. Use
 a different name, or ask a maintainer which one is right.
 
 **The PR is merged but nothing was built.** The build run's "Select requests to
