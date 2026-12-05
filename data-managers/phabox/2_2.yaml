@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# PhaBOX database v2.2 - Download and extract PhaBOX reference data
+# Tool from: https://github.com/Helmholtz-UFZ/galaxy-tools/pull/200
+tool_id: toolshed.g2.bx.psu.edu/repos/ufz/data_manager_phabox/phabox_build_database/2.2+galaxy0
+data_tables:
+  - phabox
+description: PhaBOX database version 2.2
+doi: 10.1093/bioadv/vbad101
