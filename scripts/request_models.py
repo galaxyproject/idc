@@ -56,6 +56,8 @@ TOOL_ID_PREFIX = "toolshed.g2.bx.psu.edu/repos/"
 # Same rule as _tool_id_is_a_guid below, for the exported JSON Schema (editors);
 # the validator keeps the friendlier error message for the lint.
 TOOL_ID_PATTERN = r"^toolshed\.g2\.bx\.psu\.edu/repos/[^/]+/[^/]+/[^/]+/[^/]+$"
+# A seqcol top-level digest: sha512t24u, 24 bytes of SHA-512 in base64url (32 characters).
+SEQCOL_DIGEST_PATTERN = r"^[A-Za-z0-9_-]{32}$"
 
 
 class Request(BaseModel):
@@ -106,6 +108,18 @@ class Request(BaseModel):
             "Expected SHA-256 of the entry's files, keyed by file name as Galaxy lists them "
             "(GET /api/tool_data/<table>/fields/<value>). A served entry with the same name but "
             "other content is an error rather than this data."
+        ),
+    )
+    # The sequence collection digest (GA4GH refget seqcol) of the entry's FASTA
+    # files: their sequences and names, whatever the line wrapping, compression
+    # or blank lines, which change the sha256.
+    seqcol: Optional[dict[str, Annotated[str, StringConstraints(pattern=SEQCOL_DIGEST_PATTERN)]]] = Field(
+        default=None,
+        description=(
+            "Expected GA4GH sequence collection (seqcol) digest of the entry's FASTA files, keyed by file "
+            "name as Galaxy lists them. Unlike sha256 it covers only the sequences, case-insensitively, and "
+            "their names, so a served file of that name that is wrapped or compressed differently still "
+            "matches, and so does one with other soft-masking. Compute it with `refget fasta digest <file>`."
         ),
     )
 

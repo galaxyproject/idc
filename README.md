@@ -142,7 +142,7 @@ publishing. The same documentation is published at
 To lint requests locally:
 
 ```bash
-pip install "pydantic>=2" pyyaml jsonschema gxformat2 pytest
+pip install "pydantic>=2" pyyaml jsonschema gxformat2 pytest "gtars==0.12.0"
 python scripts/request_models.py                        # lint every request
 python scripts/generate_build.py --all --outdir build   # generate + gxformat2-validate
 python -m pytest tests/

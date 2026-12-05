@@ -37,6 +37,9 @@ GALAXY_TEMPLATE_DB='galaxy.sqlite'
 
 EPHEMERIS="git+https://github.com/mvdbeek/ephemeris.git@dm_parameters#egg_name=ephemeris"
 GALAXY_MAINTENANCE_SCRIPTS="git+https://github.com/mvdbeek/galaxy-maintenance-scripts.git@avoid_galaxy_app#egg_name=galaxy-maintenance-scripts"
+# Builds the RefgetStore (scripts/refget_store.py). Pinned because the store's
+# on-disk format belongs to the gtars version that writes it.
+GTARS='gtars==0.12.0'
 
 # Should be set by Jenkins, so the default here is for development
 : ${GIT_COMMIT:=$(git rev-parse HEAD)}
@@ -743,6 +746,28 @@ function clean_workspace() {
 }
 
 
+function sync_refget_store() {
+    # Adds the all_fasta genomes the IDC serves to /cvmfs/${REPO}/refget, a
+    # GA4GH RefgetStore, inside the open transaction: every genome is in the
+    # store from the publish that serves it, and the first run adds the genomes
+    # already served.
+    # The requests and genomes.yml say where each genome came from, for its
+    # FHR metadata.
+    local venv="${REMOTE_WORKDIR}/refget"
+    local sources=refget_sources.tar.gz
+    log "Syncing the RefgetStore with all_fasta"
+    copy_to scripts/refget_store.py
+    tar -czf "$sources" data-managers/all_fasta genomes.yml
+    copy_to "$sources"
+    rm -f "$sources"
+    exec_on tar -xzf "${REMOTE_WORKDIR}/${sources}" -C "${REMOTE_WORKDIR}"
+    exec_on "$REMOTE_PYTHON" -m venv "$venv"
+    exec_on "${venv}/bin/pip" install "'${GTARS}'" pyyaml
+    exec_on "TMPDIR='${REMOTE_WORKDIR}' ${venv}/bin/python3 ${REMOTE_WORKDIR}/refget_store.py --cvmfs-root '/cvmfs/${REPO}' sync \
+        --requests '${REMOTE_WORKDIR}/data-managers' --genomes '${REMOTE_WORKDIR}/genomes.yml'"
+}
+
+
 function post_install() {
     log "Running post-installation tasks"
     exec_on "find '$OVERLAYFS_UPPER' -perm -u+r -not -perm -o+r -not -type l -print0 | xargs -0 --no-run-if-empty chmod go+r"
@@ -805,6 +830,7 @@ function do_import_remote() {
         update_tool_data_table_conf
         $have_genome_tasks && import_tool_data_bundles
         $have_reference_data && import_reference_data_bundles
+        sync_refget_store
         check_for_repo_changes
         post_install
     else
