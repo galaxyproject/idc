@@ -10896,6 +10896,663 @@
       "title": "DynamicModelForTool",
       "type": "object"
     },
+    "params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1": {
+      "$defs": {
+        "ConditionalType": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select___absent"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq_nr"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq_ref"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_progenomes"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_nr"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_nr_euk"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_fungi"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_viruses"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_plasmids"
+            },
+            {
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_rvdb"
+            }
+          ],
+          "title": "ConditionalType",
+          "discriminator": {
+            "propertyName": "select",
+            "mapping": {
+              "refseq": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq",
+              "refseq_nr": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq_nr",
+              "refseq_ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq_ref",
+              "progenomes": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_progenomes",
+              "nr": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_nr",
+              "nr_euk": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_nr_euk",
+              "fungi": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_fungi",
+              "viruses": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_viruses",
+              "plasmids": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_plasmids",
+              "rvdb": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_rvdb"
+            }
+          }
+        },
+        "When_select___absent": {
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2026-10-27",
+                  "type": "string"
+                },
+                {
+                  "const": "2024-08-14",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2026-10-27",
+                  "selected": false,
+                  "value": "2026-10-27"
+                },
+                {
+                  "label": "2024-08-14",
+                  "selected": false,
+                  "value": "2024-08-14"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select is absent",
+          "type": "object"
+        },
+        "When_select_fungi": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "fungi",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2026-09-18",
+                  "type": "string"
+                },
+                {
+                  "const": "2024-08-16",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2026-09-18",
+                  "selected": false,
+                  "value": "2026-09-18"
+                },
+                {
+                  "label": "2024-08-16",
+                  "selected": false,
+                  "value": "2024-08-16"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = fungi",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        },
+        "When_select_nr": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "nr",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2024-08-25",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2024-08-25",
+                  "selected": false,
+                  "value": "2024-08-25"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = nr",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        },
+        "When_select_nr_euk": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "nr_euk",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2023-05-10",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2023-05-10",
+                  "selected": false,
+                  "value": "2023-05-10"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = nr_euk",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        },
+        "When_select_plasmids": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "plasmids",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2026-10-27",
+                  "type": "string"
+                },
+                {
+                  "const": "2024-08-15",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2026-10-27",
+                  "selected": false,
+                  "value": "2026-10-27"
+                },
+                {
+                  "label": "2024-08-15",
+                  "selected": false,
+                  "value": "2024-08-15"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = plasmids",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        },
+        "When_select_progenomes": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "progenomes",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2023-05-25",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2023-05-25",
+                  "selected": false,
+                  "value": "2023-05-25"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = progenomes",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        },
+        "When_select_refseq": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "refseq",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2026-10-27",
+                  "type": "string"
+                },
+                {
+                  "const": "2024-08-14",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2026-10-27",
+                  "selected": false,
+                  "value": "2026-10-27"
+                },
+                {
+                  "label": "2024-08-14",
+                  "selected": false,
+                  "value": "2024-08-14"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = refseq",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        },
+        "When_select_refseq_nr": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "refseq_nr",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2026-09-16",
+                  "type": "string"
+                },
+                {
+                  "const": "2024-08-13",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2026-09-16",
+                  "selected": false,
+                  "value": "2026-09-16"
+                },
+                {
+                  "label": "2024-08-13",
+                  "selected": false,
+                  "value": "2024-08-13"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = refseq_nr",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        },
+        "When_select_refseq_ref": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "refseq_ref",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2026-09-17",
+                  "type": "string"
+                },
+                {
+                  "const": "2024-08-14",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2026-09-17",
+                  "selected": false,
+                  "value": "2026-09-17"
+                },
+                {
+                  "label": "2024-08-14",
+                  "selected": false,
+                  "value": "2024-08-14"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = refseq_ref",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        },
+        "When_select_rvdb": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "rvdb",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2026-10-27",
+                  "type": "string"
+                },
+                {
+                  "const": "2024-12-20",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2026-10-27",
+                  "selected": false,
+                  "value": "2026-10-27"
+                },
+                {
+                  "label": "2024-12-20",
+                  "selected": false,
+                  "value": "2024-12-20"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = rvdb",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        },
+        "When_select_viruses": {
+          "additionalProperties": false,
+          "properties": {
+            "select": {
+              "const": "viruses",
+              "title": "Select",
+              "type": "string"
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "const": "2026-09-18",
+                  "type": "string"
+                },
+                {
+                  "const": "2024-08-15",
+                  "type": "string"
+                },
+                {
+                  "const": "today",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "gx_multiple": false,
+              "gx_options": [
+                {
+                  "label": "2026-09-18",
+                  "selected": false,
+                  "value": "2026-09-18"
+                },
+                {
+                  "label": "2024-08-15",
+                  "selected": false,
+                  "value": "2024-08-15"
+                },
+                {
+                  "label": "Today",
+                  "selected": false,
+                  "value": "today"
+                }
+              ],
+              "gx_type": "gx_select",
+              "title": "Date"
+            }
+          },
+          "title": "When select = viruses",
+          "type": "object",
+          "required": [
+            "select"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/ConditionalType",
+          "default": null,
+          "gx_options": [
+            {
+              "label": "bacterial, archaeal and viral genomes in the NCBI RefSeq database with assembly status Complete",
+              "selected": false,
+              "value": "refseq"
+            },
+            {
+              "label": "proteins from bacteria, Archaea, viruses, fungi and microbial eukaryotes from the NCBI RefSeq non-redundant proteins collection",
+              "selected": false,
+              "value": "refseq_nr"
+            },
+            {
+              "label": "proteins from bacteria, Archaea from the NCBI RefSeq representative assemblies + viral proteins from NCBI RefSeq",
+              "selected": false,
+              "value": "refseq_ref"
+            },
+            {
+              "label": "proteins in the set of representative genomes from the proGenomes v3 database and viral proteins from NCBI RefSeq",
+              "selected": false,
+              "value": "progenomes"
+            },
+            {
+              "label": "NCBI BLAST non-redundant protein database \"nr\", only Archaea, bacteria, and viruses",
+              "selected": false,
+              "value": "nr"
+            },
+            {
+              "label": "nr and additionally including fungi and microbial eukaryotes",
+              "selected": false,
+              "value": "nr_euk"
+            },
+            {
+              "label": "All fungi genomes from NCBI RefSeq (any assembly status)",
+              "selected": false,
+              "value": "fungi"
+            },
+            {
+              "label": "Viral genomes from NCBI RefSeq",
+              "selected": false,
+              "value": "viruses"
+            },
+            {
+              "label": "Plasmid genomes from NCBI RefSeq",
+              "selected": false,
+              "value": "plasmids"
+            },
+            {
+              "label": "Viral proteins from RVDB-prot",
+              "selected": false,
+              "value": "rvdb"
+            }
+          ],
+          "gx_test_label": "Source database",
+          "gx_type": "gx_conditional"
+        }
+      },
+      "title": "DynamicModelForTool",
+      "type": "object"
+    },
     "params__iuc__data_manager_kallisto_index_builder__kallisto_index_builder_data_manager__0.43.2": {
       "additionalProperties": false,
       "properties": {
@@ -19029,6 +19686,25 @@
         "properties": {
           "params": {
             "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tool_id": {
+            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_kaiju/kaiju_data_manager/1.10.1+galaxy1"
+          }
+        },
+        "required": [
+          "tool_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1"
           }
         }
       }

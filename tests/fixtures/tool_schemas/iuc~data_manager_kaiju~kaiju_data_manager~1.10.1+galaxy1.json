@@ -59,6 +59,10 @@
         "date": {
           "anyOf": [
             {
+              "const": "2026-10-27",
+              "type": "string"
+            },
+            {
               "const": "2024-08-14",
               "type": "string"
             },
@@ -70,6 +74,11 @@
           "default": null,
           "gx_multiple": false,
           "gx_options": [
+            {
+              "label": "2026-10-27",
+              "selected": false,
+              "value": "2026-10-27"
+            },
             {
               "label": "2024-08-14",
               "selected": false,
@@ -99,6 +108,10 @@
         "date": {
           "anyOf": [
             {
+              "const": "2026-09-18",
+              "type": "string"
+            },
+            {
               "const": "2024-08-16",
               "type": "string"
             },
@@ -110,6 +123,11 @@
           "default": null,
           "gx_multiple": false,
           "gx_options": [
+            {
+              "label": "2026-09-18",
+              "selected": false,
+              "value": "2026-09-18"
+            },
             {
               "label": "2024-08-16",
               "selected": false,
@@ -228,6 +246,10 @@
         "date": {
           "anyOf": [
             {
+              "const": "2026-10-27",
+              "type": "string"
+            },
+            {
               "const": "2024-08-15",
               "type": "string"
             },
@@ -239,6 +261,11 @@
           "default": null,
           "gx_multiple": false,
           "gx_options": [
+            {
+              "label": "2026-10-27",
+              "selected": false,
+              "value": "2026-10-27"
+            },
             {
               "label": "2024-08-15",
               "selected": false,
@@ -314,6 +341,10 @@
         "date": {
           "anyOf": [
             {
+              "const": "2026-10-27",
+              "type": "string"
+            },
+            {
               "const": "2024-08-14",
               "type": "string"
             },
@@ -325,6 +356,11 @@
           "default": null,
           "gx_multiple": false,
           "gx_options": [
+            {
+              "label": "2026-10-27",
+              "selected": false,
+              "value": "2026-10-27"
+            },
             {
               "label": "2024-08-14",
               "selected": false,
@@ -357,6 +393,10 @@
         "date": {
           "anyOf": [
             {
+              "const": "2026-09-16",
+              "type": "string"
+            },
+            {
               "const": "2024-08-13",
               "type": "string"
             },
@@ -368,6 +408,11 @@
           "default": null,
           "gx_multiple": false,
           "gx_options": [
+            {
+              "label": "2026-09-16",
+              "selected": false,
+              "value": "2026-09-16"
+            },
             {
               "label": "2024-08-13",
               "selected": false,
@@ -400,6 +445,10 @@
         "date": {
           "anyOf": [
             {
+              "const": "2026-09-17",
+              "type": "string"
+            },
+            {
               "const": "2024-08-14",
               "type": "string"
             },
@@ -411,6 +460,11 @@
           "default": null,
           "gx_multiple": false,
           "gx_options": [
+            {
+              "label": "2026-09-17",
+              "selected": false,
+              "value": "2026-09-17"
+            },
             {
               "label": "2024-08-14",
               "selected": false,
@@ -443,6 +497,10 @@
         "date": {
           "anyOf": [
             {
+              "const": "2026-10-27",
+              "type": "string"
+            },
+            {
               "const": "2024-12-20",
               "type": "string"
             },
@@ -454,6 +512,11 @@
           "default": null,
           "gx_multiple": false,
           "gx_options": [
+            {
+              "label": "2026-10-27",
+              "selected": false,
+              "value": "2026-10-27"
+            },
             {
               "label": "2024-12-20",
               "selected": false,
@@ -486,6 +549,10 @@
         "date": {
           "anyOf": [
             {
+              "const": "2026-09-18",
+              "type": "string"
+            },
+            {
               "const": "2024-08-15",
               "type": "string"
             },
@@ -497,6 +564,11 @@
           "default": null,
           "gx_multiple": false,
           "gx_options": [
+            {
+              "label": "2026-09-18",
+              "selected": false,
+              "value": "2026-09-18"
+            },
             {
               "label": "2024-08-15",
               "selected": false,
