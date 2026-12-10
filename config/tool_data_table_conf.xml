@@ -139,4 +139,8 @@
         <columns>value, name, version, path</columns>
         <file path="/cvmfs/idc.galaxyproject.org/config/phabox.loc"/>
     </table>
+    <table name="busco_database" comment_char="#" allow_duplicate_entries="False">
+        <columns>value, name, version, path</columns>
+        <file path="/cvmfs/idc.galaxyproject.org/config/busco_database.loc"/>
+    </table>
 </tables>

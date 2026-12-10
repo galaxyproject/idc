@@ -14,7 +14,9 @@ the identifying column differs per data manager (e.g. MetaPhlAn keys on ``dbkey`
 mOTUs on ``value``, SameStr on the upstream MetaPhlAn value). An entry counts as
 present if any of the request's identity strings - its version, its ``params``
 values, or its ``depends_on`` versions - equals any field of a row, or is the
-``value`` column optionally followed by a ``-<suffix>`` (e.g. a build date).
+``value`` column optionally followed by a ``-<suffix>`` (e.g. a build date) or a
+``_<suffix>`` (e.g. the content digest BUSCO appends to
+``<scope>_odb<X>_<released>``).
 
 A name says nothing about content, so a request that pins its files' ``sha256``
 or ``seqcol`` digests only counts as present if the matching entry's files have
@@ -188,7 +190,12 @@ def matching_value(table_data: dict, candidates: set[str]) -> str | None:
         row_strings = [str(x) for x in row]
         value = row_strings[0] if row_strings else ""
         for candidate in candidates:
-            if candidate in row_strings or value == candidate or value.startswith(candidate + "-"):
+            # ``-`` is the long-standing separator for a build date (MetaPhlAn:
+            # ``<dbkey>-04042023``); ``_`` is the same idea for a data manager that
+            # appends a content digest to a version-ish prefix (BUSCO:
+            # ``all_odb12.2_2026-05-13_2026-05-22_<digest>``), where the digest is
+            # not knowable when the request is written.
+            if candidate in row_strings or value == candidate or value.startswith((candidate + "-", candidate + "_")):
                 return value
     return None
 
