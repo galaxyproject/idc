@@ -16,7 +16,8 @@ pull request against [galaxyproject/idc](https://github.com/galaxyproject/idc)
 that adds a YAML file naming the data manager and its parameters. The request is
 linted on the PR and built after the merge, and a maintainer publishes the
 result to CVMFS. Reviews of other people's requests
-are as welcome as new ones.
+are as welcome as new ones. Questions are welcome in the
+[IDC Matrix room](https://matrix.to/#/#galaxyproject_idc:gitter.im).
 
 | to | read |
 |---|---|
