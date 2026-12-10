@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# MetaPhlAn 4.1 clade-specific marker gene database (Jun 2023 CHOCOPhlAn SGB 202403),
+# also the taxonomic profiling reference HUMAnN 4 builds on.
+# Standalone build: the data manager downloads and builds the DB by version.
+tool_id: toolshed.g2.bx.psu.edu/repos/iuc/data_manager_metaphlan_database_downloader/data_manager_metaphlan_download/4.0.6+galaxy5
+data_tables:
+  - metaphlan_database_versioned
+params:
+  index: mpa_vJun23_CHOCOPhlAnSGB_202403   # the tool's "Version" select param
+description: MetaPhlAn clade-specific marker genes (mpa_vJun23_CHOCOPhlAnSGB_202403)
+doi: 10.1038/s41587-023-01688-w
