@@ -1,0 +1,243 @@
+/* Galaxy design system for Material for MkDocs
+ *
+ * Brand tokens from the galaxyproject.org site (galaxy-hub astro/src/styles/global.css),
+ * applied the way the gxformat2 docs apply them to pydata-sphinx-theme.
+ * Primary blue: #25537b | Dark navy: #2c3143 | Gold accent: #ffd700
+ * Font: Atkinson Hyperlegible, loaded by mkdocs.yml (theme.font.text).
+ */
+
+/* ── Palette ──────────────────────────────────────────────────────────── */
+
+:root {
+    --galaxy-primary: #25537b;
+    --galaxy-primary-dark: #1d4263;
+    --galaxy-dark: #2c3143;
+    --galaxy-medium: #3c435c;
+    --galaxy-light: #edf4fa;
+    --galaxy-gold: #ffd700;
+    --galaxy-gold-dark: #d19e00;
+    --galaxy-grey: #58585a;
+    --galaxy-border: #dee2e6;
+}
+
+[data-md-color-scheme="default"] {
+    --md-primary-fg-color: var(--galaxy-primary);
+    --md-primary-fg-color--light: #4a7aa6;
+    --md-primary-fg-color--dark: var(--galaxy-dark);
+    --md-accent-fg-color: var(--galaxy-gold-dark);
+    --md-accent-fg-color--transparent: rgba(255, 215, 0, 0.12);
+    --md-default-fg-color: var(--galaxy-dark);
+    --md-default-fg-color--light: var(--galaxy-grey);
+    --md-typeset-color: var(--galaxy-dark);
+    --md-typeset-a-color: var(--galaxy-primary);
+    --md-code-fg-color: var(--galaxy-primary);
+    --md-code-bg-color: #f6f8fa;
+    --md-footer-bg-color: var(--galaxy-dark);
+    --md-footer-bg-color--dark: #22263a;
+}
+
+[data-md-color-scheme="slate"] {
+    --md-hue: 222;
+    --md-primary-fg-color: #6fa5d4;
+    --md-primary-fg-color--light: #8fb9dd;
+    --md-primary-fg-color--dark: var(--galaxy-dark);
+    --md-accent-fg-color: var(--galaxy-gold);
+    --md-accent-fg-color--transparent: rgba(255, 215, 0, 0.1);
+    --md-default-bg-color: #14181e;
+    --md-default-fg-color: #dee2e6;
+    --md-default-fg-color--light: #aab0b4;
+    --md-typeset-color: #dee2e6;
+    --md-typeset-a-color: #6fa5d4;
+    --md-code-fg-color: #8fb9dd;
+    --md-code-bg-color: #212532;
+    --md-footer-bg-color: #0e1117;
+    --md-footer-bg-color--dark: #090b0f;
+}
+
+/* ── Subtle grid background (as on galaxyproject.org) ─────────────────── */
+
+.md-main {
+    background-image:
+        linear-gradient(to right, rgba(37, 83, 123, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 83, 123, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+[data-md-color-scheme="slate"] .md-main {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+
+.md-header {
+    background: linear-gradient(135deg, var(--galaxy-dark) 0%, var(--galaxy-primary) 100%);
+    border-bottom: 3px solid var(--galaxy-gold);
+    box-shadow: 0 2px 8px rgba(44, 49, 67, 0.15);
+}
+
+.md-header__topic:first-child {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.md-header__button:hover,
+.md-header__source:hover,
+.md-header__title:hover {
+    color: var(--galaxy-gold);
+    opacity: 1;
+}
+
+.md-search__form {
+    background-color: rgba(248, 249, 250, 0.12);
+}
+
+.md-search__form:hover {
+    background-color: rgba(248, 249, 250, 0.2);
+}
+
+/* ── Headings ─────────────────────────────────────────────────────────── */
+
+.md-typeset h1 {
+    color: var(--galaxy-dark);
+    font-weight: 700;
+}
+
+.md-typeset h2 {
+    color: var(--galaxy-dark);
+    font-weight: 700;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.35);
+    padding-bottom: 0.4rem;
+}
+
+.md-typeset h3,
+.md-typeset h4 {
+    color: var(--galaxy-primary);
+    font-weight: 700;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] .md-typeset h2 {
+    color: #f8f9fa;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h3,
+[data-md-color-scheme="slate"] .md-typeset h4 {
+    color: #8fb9dd;
+}
+
+/* ── Links ────────────────────────────────────────────────────────────── */
+
+.md-typeset a:hover,
+.md-typeset a:focus {
+    color: var(--md-accent-fg-color);
+}
+
+.md-typeset .headerlink:hover,
+.md-typeset .headerlink:focus {
+    color: var(--md-accent-fg-color);
+}
+
+/* ── Navigation ───────────────────────────────────────────────────────── */
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+    color: var(--md-primary-fg-color);
+    font-weight: 700;
+}
+
+@media screen and (min-width: 76.25em) {
+    .md-sidebar--primary .md-nav__link--active {
+        box-shadow: inset 3px 0 0 var(--galaxy-gold);
+        padding-left: 0.5rem;
+    }
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────── */
+
+.md-typeset table:not([class]) {
+    border: 1px solid var(--galaxy-border);
+    border-radius: 0.5rem;
+}
+
+.md-typeset table:not([class]) th {
+    background-color: var(--galaxy-primary);
+    color: #ffffff;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+    background-color: var(--galaxy-light);
+    box-shadow: none;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+    border-color: var(--galaxy-medium);
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) tbody tr:hover {
+    background-color: #1a2332;
+}
+
+/* ── Code ─────────────────────────────────────────────────────────────── */
+
+.md-typeset :not(pre) > code {
+    background-color: var(--galaxy-light);
+    border: 1px solid var(--galaxy-border);
+    border-radius: 3px;
+}
+
+.md-typeset pre > code {
+    border: 1px solid var(--galaxy-border);
+    border-radius: 0.5rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset :not(pre) > code {
+    background-color: #212532;
+    border-color: var(--galaxy-medium);
+}
+
+[data-md-color-scheme="slate"] .md-typeset pre > code {
+    border-color: var(--galaxy-medium);
+}
+
+/* ── Blockquotes, admonitions, details ────────────────────────────────── */
+
+.md-typeset blockquote {
+    border-left-color: var(--galaxy-gold);
+}
+
+.md-typeset .admonition.tip,
+.md-typeset details.tip {
+    border-color: var(--galaxy-gold);
+}
+
+.md-typeset details {
+    border-radius: 0.5rem;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+
+.md-footer {
+    border-top: 3px solid var(--galaxy-gold);
+}
+
+.md-footer__link:hover,
+.md-footer-meta a:hover,
+.md-footer .md-social__link:hover {
+    color: var(--galaxy-gold);
+}
+
+/* ── Back-to-top button ───────────────────────────────────────────────── */
+
+.md-top {
+    background-color: var(--galaxy-dark);
+    color: #f8f9fa;
+}
+
+.md-top:hover,
+.md-top:focus {
+    background-color: var(--galaxy-primary);
+    color: var(--galaxy-gold);
+}
