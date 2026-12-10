@@ -17,6 +17,8 @@ nav:
 
 theme:
   name: material
+  font:
+    text: Atkinson Hyperlegible
   features:
     - content.code.copy
     - navigation.top
@@ -26,16 +28,22 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
+
+# Galaxy design system colors, as on galaxyproject.org.
+extra_css:
+  - stylesheets/galaxy.css
 
 markdown_extensions:
   - admonition
