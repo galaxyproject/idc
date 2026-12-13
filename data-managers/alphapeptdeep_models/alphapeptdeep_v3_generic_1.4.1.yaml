@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# AlphaPeptDeep pretrained models v3 (generic MS2, retention time, CCS and charge
+# models), installed for peptdeep 1.4.1 by the data_manager_alphapeptdeep_models
+# data manager, as used by the quantms-rescoring tools.
+# Standalone build: the data manager downloads the single
+# pretrained_models_v3.zip archive (28.7 MB, pinned by SHA-256), verifies the four
+# model files the consumer loads, and writes one row with
+# value alphapeptdeep_v3_generic_1.4.1. It has no parameters: the archive URL, the
+# model version (v3) and the peptdeep version are baked into the pinned tool
+# revision, one bundle for the whole model set.
+tool_id: toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_alphapeptdeep_models/data_manager_alphapeptdeep_models/1.4.1+galaxy0
+data_tables:
+  - alphapeptdeep_models
+description: AlphaPeptDeep pretrained generic models v3 (MS2, RT, CCS, charge) for peptdeep 1.4.1
+doi: 10.1038/s41467-022-34904-3

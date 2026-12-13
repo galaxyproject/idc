@@ -2401,6 +2401,12 @@
       "title": "DynamicModelForTool",
       "type": "object"
     },
+    "params__galaxyp__data_manager_alphapeptdeep_models__data_manager_alphapeptdeep_models__1.4.1+galaxy0": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "DynamicModelForTool",
+      "type": "object"
+    },
     "params__galaxyp__data_manager_eggnog_mapper_abspath__data_manager_eggnog_abspath__2.1.8+galaxy2.1.8": {
       "additionalProperties": false,
       "properties": {
@@ -18332,6 +18338,25 @@
         "properties": {
           "params": {
             "$ref": "#/$defs/params__galaxyp__custom_pro_db_annotation_data_manager__custom_pro_db_annotation_data_manager__1.16.1.0"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tool_id": {
+            "const": "toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_alphapeptdeep_models/data_manager_alphapeptdeep_models/1.4.1+galaxy0"
+          }
+        },
+        "required": [
+          "tool_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params__galaxyp__data_manager_alphapeptdeep_models__data_manager_alphapeptdeep_models__1.4.1+galaxy0"
           }
         }
       }
