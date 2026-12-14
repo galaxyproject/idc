@@ -139,6 +139,10 @@
         <columns>value, name, version, models, files, sha1, path</columns>
         <file path="/cvmfs/idc.galaxyproject.org/config/ms2pip_models.loc"/>
     </table>
+    <table name="alphapeptdeep_models" comment_char="#" allow_duplicate_entries="False">
+        <columns>value, name, model_version, peptdeep_version, files, sha256, url, path</columns>
+        <file path="/cvmfs/idc.galaxyproject.org/config/alphapeptdeep_models.loc"/>
+    </table>
     <table name="phabox" comment_char="#" allow_duplicate_entries="False">
         <columns>value, name, version, path</columns>
         <file path="/cvmfs/idc.galaxyproject.org/config/phabox.loc"/>
