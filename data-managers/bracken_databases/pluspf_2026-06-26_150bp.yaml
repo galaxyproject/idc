@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# Prebuilt Bracken database for 150 bp reads, shipped inside the Kraken2 PlusPF
+# 2026-06-26 archive (https://benlangmead.github.io/aws-indexes/k2).
+tool_id: toolshed.g2.bx.psu.edu/repos/iuc/data_manager_build_bracken_database/bracken_build_database/3.1+galaxy0
+data_tables:
+  - bracken_databases
+depends_on:
+  kraken2_databases: pluspf_2026-06-26
+params:
+  check_prebuilt:
+    prebuilt: "yes"
+    read_len: "150"
+  database_name: "Prebuilt Refseq indexes: PlusPF (Version: 2026-06-26, K-mer: 35, Read: 150)"
+description: Bracken database for Kraken2 PlusPF (2026-06-26), 150 bp reads, k-mer 35
+doi: 10.7717/peerj-cs.104

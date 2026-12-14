@@ -78,6 +78,9 @@ CHAIN_WIRING = {
     ("fasta_indexes", "all_fasta"): {
         "connect_param": "all_fasta_source",
     },
+    ("bracken_databases", "kraken2_databases"): {
+        "connect_param": "kraken_db",
+    },
 }
 
 

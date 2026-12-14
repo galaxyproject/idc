@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# Prebuilt Kraken2 PlusPF index (RefSeq archaea, bacteria, viral, plasmid, human,
+# UniVec_Core, protozoa and fungi), release 2026-06-26, from
+# https://benlangmead.github.io/aws-indexes/k2. The archive also contains the
+# prebuilt Bracken k-mer distributions for 50-300 bp reads.
+tool_id: toolshed.g2.bx.psu.edu/repos/iuc/data_manager_build_kraken2_database/kraken2_build_database/2.17.2+galaxy0
+data_tables:
+  - kraken2_databases
+params:
+  database_type:
+    database_type: standard_prebuilt
+    prebuilt:
+      prebuilt_date: "2026-06-26"
+      prebuilt_db: pluspf
+description: Kraken2 PlusPF prebuilt index (2026-06-26), standard plus protozoa and fungi
+doi: 10.1186/s13059-019-1891-0
