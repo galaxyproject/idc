@@ -241,3 +241,35 @@
     background-color: var(--galaxy-primary);
     color: var(--galaxy-gold);
 }
+
+/* ── Grid cards (homepage) ────────────────────────────────────────────── */
+
+.md-typeset .grid.cards {
+    margin-bottom: 1.5em;
+}
+
+.md-typeset .grid.cards > ul > li {
+    border-color: var(--galaxy-border);
+    border-radius: 0.5rem;
+    background-color: var(--md-default-bg-color);
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+    border-color: var(--galaxy-gold);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+    border-bottom-color: rgba(255, 215, 0, 0.35);
+}
+
+.md-typeset .grid.cards .twemoji {
+    color: var(--md-primary-fg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li {
+    border-color: var(--galaxy-medium);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li:hover {
+    border-color: var(--galaxy-gold);
+}

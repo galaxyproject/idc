@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # IDC - Simon's Data Club
 
 *In memory of our friend and reference data champion,
@@ -19,13 +24,45 @@ result to CVMFS. Reviews of other people's requests
 are as welcome as new ones. Questions are welcome in the
 [IDC Matrix room](https://matrix.to/#/#galaxyproject_idc:gitter.im).
 
-| to | read |
-|---|---|
-| use IDC data on a Galaxy server | [Using IDC data in Galaxy](using-idc-data.md) |
-| see what has been requested and which data managers can be used | [Catalog](catalog.md) |
-| get a database, genome or index built | [Requesting reference data](requesting-reference-data.md), [Genomes](genome-indexing.md) |
-| understand the pipeline | [How it works](architecture.md) |
-| publish a build (maintainers) | [Publishing to CVMFS](cvmfs-publish-actions.md) |
+<div class="grid cards" markdown>
+
+-   :material-server-network:{ .lg .middle } __[Using IDC data in Galaxy](using-idc-data.md)__
+
+    ---
+
+    Mount the CVMFS repository and give a Galaxy server's tools the IDC's data.
+
+-   :material-table-search:{ .lg .middle } __[Catalog](catalog.md)__
+
+    ---
+
+    What has been requested, and which data managers a request can use.
+
+-   :material-database-plus:{ .lg .middle } __[Requesting reference data](requesting-reference-data.md)__
+
+    ---
+
+    Get a database or index built with a pull request that adds one YAML file.
+
+-   :material-dna:{ .lg .middle } __[Genomes](genome-indexing.md)__
+
+    ---
+
+    What is specific to requesting a genome and its indexes.
+
+-   :material-pipe:{ .lg .middle } __[How it works](architecture.md)__
+
+    ---
+
+    Follow a request from the pull request to a Galaxy tool.
+
+-   :material-upload:{ .lg .middle } __[Publishing to CVMFS](cvmfs-publish-actions.md)__
+
+    ---
+
+    For maintainers: import a build onto `idc.galaxyproject.org` and publish it.
+
+</div>
 
 Coding agents working in the repository have skills for requesting data and
 following a request; see
