@@ -685,6 +685,44 @@ def test_entry_exists_matches_exact_field_and_value_prefix():
     assert not cde.entry_exists({"fields": []}, {"anything"})
 
 
+def test_entry_exists_matches_an_underscore_suffixed_digest():
+    # BUSCO 6.1.0+galaxy2 writes <scope>_odb<X>_<released>_<digest>, so a request
+    # can only name the prefix: the digest needs the downloaded data.
+    busco = {
+        "columns": ["value", "name", "version", "path"],
+        "fields": [
+            [
+                "all_odb12.2_2026-05-13_2026-05-22_3613a65e",
+                "All, OrthoDB 12.2 (released 2026-05-13 to 2026-05-22) [3613a65e]",
+                "6.1.0+galaxy2",
+                "/d/busco/all_odb12.2_2026-05-13_2026-05-22_3613a65e",
+            ]
+        ],
+    }
+    assert cde.matching_value(busco, {"all_odb12.2"}) == "all_odb12.2_2026-05-13_2026-05-22_3613a65e"
+    # Only the prefix is matched, not an arbitrary infix or a neighbour group.
+    # (Any prefix of the value matches, as with the "-" rule: a shorter stem such
+    # as "all_odb12.2_2026" would too.)
+    assert not cde.entry_exists(busco, {"odb12.2"})
+    assert not cde.entry_exists(busco, {"all_odb12"})
+
+
+def test_entry_exists_matches_the_source_in_a_foreign_key_column():
+    # BUSCO's options data manager writes one row per lineage: the ``value``
+    # column is the lineage (acari_odb12.2), only ``db_value`` names the
+    # busco_database entry the rows were derived from, digest and all.
+    options = {
+        "columns": ["value", "name", "db_value"],
+        "fields": [
+            ["acari_odb12.2", "Acari", "all_odb12.2_2026-05-13_2026-05-22_3613a65e"],
+            ["diptera_odb12.2", "Diptera", "all_odb12.2_2026-05-13_2026-05-22_3613a65e"],
+        ],
+    }
+    assert cde.matching_value(options, {"all_odb12.2"}) == "acari_odb12.2"
+    assert not cde.entry_exists(options, {"all_odb12.1"})  # other release group
+    assert not cde.entry_exists(options, {"odi12.2"})  # infix, not a prefix
+
+
 def test_identity_strings_include_params_and_depends_on():
     req = rm.Request(
         tool_id="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_samestr/samestr_db/1",

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# Lineage choices for the all-lineages OrthoDB 12.2 BUSCO database: one
+# busco_database_options row (value, name, db_value) per lineage dataset of an
+# installed busco_database entry. The BUSCO tool form takes its lineage list from
+# this table.
+# Chained build: the data manager's only input ("Cached database with lineage")
+# is a select over the busco_database data table, so the build workflow first
+# produces the all_odb12.2 bundle and feeds its value into this step.
+tool_id: toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/busco_fetcher_options/6.1.0+galaxy0
+data_tables:
+  - busco_database_options
+depends_on:
+  # Which installed BUSCO database the lineage choices come from. A request file
+  # must exist at data-managers/busco_database/<version>.yaml.
+  busco_database: "all_odb12.2"
+# Empty on purpose: cached_db is the chained input, supplied by depends_on and
+# CHAIN_WIRING in generate_build.py. There are no other parameters.
+params: {}
+description: BUSCO lineage choices for the all-lineages OrthoDB 12.2 database (busco_database value all_odb12.2_<released>_<digest>)

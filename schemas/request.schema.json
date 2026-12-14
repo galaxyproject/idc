@@ -8734,7 +8734,112 @@
       "title": "DynamicModelForTool",
       "type": "object"
     },
+    "params__iuc__data_manager_fetch_busco__busco_fetcher__6.1.0+galaxy2": {
+      "additionalProperties": false,
+      "properties": {
+        "lineage": {
+          "anyOf": [
+            {
+              "const": "",
+              "type": "string"
+            },
+            {
+              "const": "prokaryota_",
+              "type": "string"
+            },
+            {
+              "const": "eukaryota_",
+              "type": "string"
+            },
+            {
+              "const": "virus",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "All",
+              "selected": true,
+              "value": ""
+            },
+            {
+              "label": "Prokaryota",
+              "selected": false,
+              "value": "prokaryota_"
+            },
+            {
+              "label": "Eukaryota",
+              "selected": false,
+              "value": "eukaryota_"
+            },
+            {
+              "label": "Virus",
+              "selected": false,
+              "value": "virus"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select the lineage to be downloaded"
+        },
+        "datasets_version": {
+          "anyOf": [
+            {
+              "const": "odb10",
+              "type": "string"
+            },
+            {
+              "const": "odb12",
+              "type": "string"
+            },
+            {
+              "const": "odb12.2",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "description": "OrthoDB 12.2 is the newest release group and also the default of 'busco --download all'. Virus datasets exist only for OrthoDB 10, so this choice is ignored for viruses (https://busco-data.ezlab.org/v5/data/file_versions.tsv)",
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "OrthoDB 10",
+              "selected": false,
+              "value": "odb10"
+            },
+            {
+              "label": "OrthoDB 12",
+              "selected": false,
+              "value": "odb12"
+            },
+            {
+              "label": "OrthoDB 12.2",
+              "selected": true,
+              "value": "odb12.2"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "OrthoDB version"
+        }
+      },
+      "title": "DynamicModelForTool",
+      "type": "object"
+    },
     "params__iuc__data_manager_fetch_busco_options__busco_fetcher_options__6.0.0+galaxy0": {
+      "additionalProperties": false,
+      "properties": {
+        "cached_db": {
+          "default": null,
+          "gx_multiple": false,
+          "gx_type": "gx_select",
+          "title": "Cached database with lineage",
+          "type": "string"
+        }
+      },
+      "title": "DynamicModelForTool",
+      "type": "object"
+    },
+    "params__iuc__data_manager_fetch_busco_options__busco_fetcher_options__6.1.0+galaxy0": {
       "additionalProperties": false,
       "properties": {
         "cached_db": {
@@ -18817,6 +18922,25 @@
       "if": {
         "properties": {
           "tool_id": {
+            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco/busco_fetcher/6.1.0+galaxy2"
+          }
+        },
+        "required": [
+          "tool_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params__iuc__data_manager_fetch_busco__busco_fetcher__6.1.0+galaxy2"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tool_id": {
             "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/busco_fetcher_options/6.0.0+galaxy0"
           }
         },
@@ -18828,6 +18952,25 @@
         "properties": {
           "params": {
             "$ref": "#/$defs/params__iuc__data_manager_fetch_busco_options__busco_fetcher_options__6.0.0+galaxy0"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tool_id": {
+            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/busco_fetcher_options/6.1.0+galaxy0"
+          }
+        },
+        "required": [
+          "tool_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params__iuc__data_manager_fetch_busco_options__busco_fetcher_options__6.1.0+galaxy0"
           }
         }
       }
