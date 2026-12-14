@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# Kaiju index of viral genomes from NCBI RefSeq (2026-09-18 release, ~305 MB),
+# downloaded from the Kaiju index bucket. Small enough for workflow tests
+# (IWC metagenomic taxonomic profiling).
+tool_id: toolshed.g2.bx.psu.edu/repos/iuc/data_manager_kaiju/kaiju_data_manager/1.10.1+galaxy1
+data_tables:
+  - kaiju
+params:
+  type:
+    select: viruses
+    date: "2026-09-18"
+description: Kaiju database of viral genomes from NCBI RefSeq (2026-09-18)
+doi: 10.1038/ncomms11257

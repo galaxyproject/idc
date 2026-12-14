@@ -10311,58 +10311,58 @@
       "title": "DynamicModelForTool",
       "type": "object"
     },
-    "params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0": {
+    "params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1": {
       "$defs": {
         "ConditionalType": {
           "oneOf": [
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_refseq"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select___absent"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select___absent"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_refseq_nr"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq_nr"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_refseq_ref"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq_ref"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_progenomes"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_progenomes"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_nr"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_nr"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_nr_euk"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_nr_euk"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_fungi"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_fungi"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_viruses"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_viruses"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_plasmids"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_plasmids"
             },
             {
-              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_rvdb"
+              "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_rvdb"
             }
           ],
           "title": "ConditionalType",
           "discriminator": {
             "propertyName": "select",
             "mapping": {
-              "refseq": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_refseq",
-              "refseq_nr": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_refseq_nr",
-              "refseq_ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_refseq_ref",
-              "progenomes": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_progenomes",
-              "nr": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_nr",
-              "nr_euk": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_nr_euk",
-              "fungi": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_fungi",
-              "viruses": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_viruses",
-              "plasmids": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_plasmids",
-              "rvdb": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/When_select_rvdb"
+              "refseq": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq",
+              "refseq_nr": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq_nr",
+              "refseq_ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_refseq_ref",
+              "progenomes": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_progenomes",
+              "nr": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_nr",
+              "nr_euk": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_nr_euk",
+              "fungi": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_fungi",
+              "viruses": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_viruses",
+              "plasmids": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_plasmids",
+              "rvdb": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/When_select_rvdb"
             }
           }
         },
@@ -10371,6 +10371,10 @@
           "properties": {
             "date": {
               "anyOf": [
+                {
+                  "const": "2026-10-27",
+                  "type": "string"
+                },
                 {
                   "const": "2024-08-14",
                   "type": "string"
@@ -10383,6 +10387,11 @@
               "default": null,
               "gx_multiple": false,
               "gx_options": [
+                {
+                  "label": "2026-10-27",
+                  "selected": false,
+                  "value": "2026-10-27"
+                },
                 {
                   "label": "2024-08-14",
                   "selected": false,
@@ -10412,6 +10421,10 @@
             "date": {
               "anyOf": [
                 {
+                  "const": "2026-09-18",
+                  "type": "string"
+                },
+                {
                   "const": "2024-08-16",
                   "type": "string"
                 },
@@ -10423,6 +10436,11 @@
               "default": null,
               "gx_multiple": false,
               "gx_options": [
+                {
+                  "label": "2026-09-18",
+                  "selected": false,
+                  "value": "2026-09-18"
+                },
                 {
                   "label": "2024-08-16",
                   "selected": false,
@@ -10541,6 +10559,10 @@
             "date": {
               "anyOf": [
                 {
+                  "const": "2026-10-27",
+                  "type": "string"
+                },
+                {
                   "const": "2024-08-15",
                   "type": "string"
                 },
@@ -10552,6 +10574,11 @@
               "default": null,
               "gx_multiple": false,
               "gx_options": [
+                {
+                  "label": "2026-10-27",
+                  "selected": false,
+                  "value": "2026-10-27"
+                },
                 {
                   "label": "2024-08-15",
                   "selected": false,
@@ -10627,6 +10654,10 @@
             "date": {
               "anyOf": [
                 {
+                  "const": "2026-10-27",
+                  "type": "string"
+                },
+                {
                   "const": "2024-08-14",
                   "type": "string"
                 },
@@ -10638,6 +10669,11 @@
               "default": null,
               "gx_multiple": false,
               "gx_options": [
+                {
+                  "label": "2026-10-27",
+                  "selected": false,
+                  "value": "2026-10-27"
+                },
                 {
                   "label": "2024-08-14",
                   "selected": false,
@@ -10670,6 +10706,10 @@
             "date": {
               "anyOf": [
                 {
+                  "const": "2026-09-16",
+                  "type": "string"
+                },
+                {
                   "const": "2024-08-13",
                   "type": "string"
                 },
@@ -10681,6 +10721,11 @@
               "default": null,
               "gx_multiple": false,
               "gx_options": [
+                {
+                  "label": "2026-09-16",
+                  "selected": false,
+                  "value": "2026-09-16"
+                },
                 {
                   "label": "2024-08-13",
                   "selected": false,
@@ -10713,6 +10758,10 @@
             "date": {
               "anyOf": [
                 {
+                  "const": "2026-09-17",
+                  "type": "string"
+                },
+                {
                   "const": "2024-08-14",
                   "type": "string"
                 },
@@ -10724,6 +10773,11 @@
               "default": null,
               "gx_multiple": false,
               "gx_options": [
+                {
+                  "label": "2026-09-17",
+                  "selected": false,
+                  "value": "2026-09-17"
+                },
                 {
                   "label": "2024-08-14",
                   "selected": false,
@@ -10756,6 +10810,10 @@
             "date": {
               "anyOf": [
                 {
+                  "const": "2026-10-27",
+                  "type": "string"
+                },
+                {
                   "const": "2024-12-20",
                   "type": "string"
                 },
@@ -10767,6 +10825,11 @@
               "default": null,
               "gx_multiple": false,
               "gx_options": [
+                {
+                  "label": "2026-10-27",
+                  "selected": false,
+                  "value": "2026-10-27"
+                },
                 {
                   "label": "2024-12-20",
                   "selected": false,
@@ -10799,6 +10862,10 @@
             "date": {
               "anyOf": [
                 {
+                  "const": "2026-09-18",
+                  "type": "string"
+                },
+                {
                   "const": "2024-08-15",
                   "type": "string"
                 },
@@ -10810,6 +10877,11 @@
               "default": null,
               "gx_multiple": false,
               "gx_options": [
+                {
+                  "label": "2026-09-18",
+                  "selected": false,
+                  "value": "2026-09-18"
+                },
                 {
                   "label": "2024-08-15",
                   "selected": false,
@@ -10835,7 +10907,7 @@
       "additionalProperties": false,
       "properties": {
         "type": {
-          "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0/$defs/ConditionalType",
+          "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1/$defs/ConditionalType",
           "default": null,
           "gx_options": [
             {
@@ -19024,7 +19096,7 @@
       "if": {
         "properties": {
           "tool_id": {
-            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_kaiju/kaiju_data_manager/1.10.1+galaxy0"
+            "const": "toolshed.g2.bx.psu.edu/repos/iuc/data_manager_kaiju/kaiju_data_manager/1.10.1+galaxy1"
           }
         },
         "required": [
@@ -19034,7 +19106,7 @@
       "then": {
         "properties": {
           "params": {
-            "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy0"
+            "$ref": "#/$defs/params__iuc__data_manager_kaiju__kaiju_data_manager__1.10.1+galaxy1"
           }
         }
       }
