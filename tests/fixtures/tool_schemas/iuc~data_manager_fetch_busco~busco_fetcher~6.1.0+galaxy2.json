@@ -1,0 +1,98 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "test": {
+      "default": null,
+      "gx_type": "gx_hidden",
+      "title": "Test",
+      "type": "string"
+    },
+    "lineage": {
+      "anyOf": [
+        {
+          "const": "",
+          "type": "string"
+        },
+        {
+          "const": "prokaryota_",
+          "type": "string"
+        },
+        {
+          "const": "eukaryota_",
+          "type": "string"
+        },
+        {
+          "const": "virus",
+          "type": "string"
+        }
+      ],
+      "default": null,
+      "gx_multiple": false,
+      "gx_options": [
+        {
+          "label": "All",
+          "selected": true,
+          "value": ""
+        },
+        {
+          "label": "Prokaryota",
+          "selected": false,
+          "value": "prokaryota_"
+        },
+        {
+          "label": "Eukaryota",
+          "selected": false,
+          "value": "eukaryota_"
+        },
+        {
+          "label": "Virus",
+          "selected": false,
+          "value": "virus"
+        }
+      ],
+      "gx_type": "gx_select",
+      "title": "Select the lineage to be downloaded"
+    },
+    "datasets_version": {
+      "anyOf": [
+        {
+          "const": "odb10",
+          "type": "string"
+        },
+        {
+          "const": "odb12",
+          "type": "string"
+        },
+        {
+          "const": "odb12.2",
+          "type": "string"
+        }
+      ],
+      "default": null,
+      "description": "OrthoDB 12.2 is the newest release group and also the default of 'busco --download all'. Virus datasets exist only for OrthoDB 10, so this choice is ignored for viruses (https://busco-data.ezlab.org/v5/data/file_versions.tsv)",
+      "gx_multiple": false,
+      "gx_options": [
+        {
+          "label": "OrthoDB 10",
+          "selected": false,
+          "value": "odb10"
+        },
+        {
+          "label": "OrthoDB 12",
+          "selected": false,
+          "value": "odb12"
+        },
+        {
+          "label": "OrthoDB 12.2",
+          "selected": true,
+          "value": "odb12.2"
+        }
+      ],
+      "gx_type": "gx_select",
+      "title": "OrthoDB version"
+    }
+  },
+  "title": "DynamicModelForTool",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

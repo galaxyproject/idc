@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "test": {
+      "gx_type": "gx_hidden",
+      "title": "Test",
+      "type": "string"
+    },
+    "cached_db": {
+      "default": null,
+      "gx_multiple": false,
+      "gx_type": "gx_select",
+      "title": "Cached database with lineage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "test"
+  ],
+  "title": "DynamicModelForTool",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

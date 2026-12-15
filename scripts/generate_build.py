@@ -78,6 +78,12 @@ CHAIN_WIRING = {
     ("fasta_indexes", "all_fasta"): {
         "connect_param": "all_fasta_source",
     },
+    # busco_database_options only reads an installed busco_database entry: its
+    # "Cached database with lineage" select is the whole input, so there is no
+    # conditional to steer, only the parameter that receives the bundle.
+    ("busco_database_options", "busco_database"): {
+        "connect_param": "cached_db",
+    },
 }
 
 

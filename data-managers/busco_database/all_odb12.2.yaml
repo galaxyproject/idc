@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# All BUSCO lineage datasets of OrthoDB 12.2 (the newest release group:
+# 130 eukaryote + 370 prokaryote lineage sets, no virus sets - those exist only
+# for OrthoDB 10). Downloaded from https://busco-data.ezlab.org/v5/data/.
+# Standalone build: the data manager downloads one release group in a single run.
+# The `value` it writes is <scope>_odb<X>_<released>_<digest>, e.g.
+# all_odb12.2_2026-05-13_2026-05-22_a1b2c3d4: the file stem is that identity
+# without the content digest, which is only known once the data is downloaded.
+tool_id: toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco/busco_fetcher/6.1.0+galaxy2
+data_tables:
+  - busco_database
+params:
+  lineage: ""   # the tool's "Select the lineage to be downloaded" param: "" = All
+  datasets_version: "odb12.2"   # the tool's "OrthoDB version" param
+description: BUSCO lineage datasets, all lineages of OrthoDB 12.2 (OrthoDB_version 12.2 datasets, released 2026-05-13 to 2026-05-22)
