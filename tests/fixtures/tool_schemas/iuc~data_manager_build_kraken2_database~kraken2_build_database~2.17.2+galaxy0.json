@@ -1,0 +1,3349 @@
+{
+  "$defs": {
+    "BatchDataDceInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "dce",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "map_over_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map Over Type"
+        }
+      },
+      "required": [
+        "src",
+        "id"
+      ],
+      "title": "BatchDataDceInstance",
+      "type": "object"
+    },
+    "BatchDataHdcaInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "hdca",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "map_over_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map Over Type"
+        }
+      },
+      "required": [
+        "src",
+        "id"
+      ],
+      "title": "BatchDataHdcaInstance",
+      "type": "object"
+    },
+    "BatchDataNonCollectionInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "enum": [
+            "hda",
+            "ldda"
+          ],
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "id"
+      ],
+      "title": "BatchDataNonCollectionInstance",
+      "type": "object"
+    },
+    "BatchRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "__class__": {
+          "const": "Batch",
+          "title": "Class",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "dce": "#/$defs/BatchDataDceInstance",
+                "hda": "#/$defs/BatchDataNonCollectionInstance",
+                "hdca": "#/$defs/BatchDataHdcaInstance",
+                "ldda": "#/$defs/BatchDataNonCollectionInstance"
+              },
+              "propertyName": "src"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/BatchDataHdcaInstance"
+              },
+              {
+                "$ref": "#/$defs/BatchDataDceInstance"
+              },
+              {
+                "$ref": "#/$defs/BatchDataNonCollectionInstance"
+              }
+            ]
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "linked": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linked"
+        }
+      },
+      "required": [
+        "__class__",
+        "values"
+      ],
+      "title": "BatchRequest",
+      "type": "object"
+    },
+    "DataRequestDce": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "dce",
+          "default": "dce",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DataRequestDce",
+      "type": "object"
+    },
+    "DataRequestHda": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "hda",
+          "default": "hda",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DataRequestHda",
+      "type": "object"
+    },
+    "DataRequestLd": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "ld",
+          "deprecated": true,
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "id"
+      ],
+      "title": "DataRequestLd",
+      "type": "object"
+    },
+    "DataRequestLdda": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "ldda",
+          "default": "ldda",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DataRequestLdda",
+      "type": "object"
+    },
+    "DataRequestUri": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "ext": {
+          "title": "Ext",
+          "type": "string"
+        },
+        "dbkey": {
+          "default": "?",
+          "title": "Dbkey",
+          "type": "string"
+        },
+        "deferred": {
+          "default": false,
+          "title": "Deferred",
+          "type": "boolean"
+        },
+        "created_from_basename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created From Basename"
+        },
+        "info": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Info"
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tags"
+        },
+        "hashes": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/FileHash"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hashes"
+        },
+        "space_to_tab": {
+          "default": false,
+          "title": "Space To Tab",
+          "type": "boolean"
+        },
+        "to_posix_lines": {
+          "default": false,
+          "title": "To Posix Lines",
+          "type": "boolean"
+        },
+        "src": {
+          "const": "url",
+          "default": "url",
+          "title": "Src",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "ext"
+      ],
+      "title": "DataRequestUri",
+      "type": "object"
+    },
+    "FileHash": {
+      "additionalProperties": false,
+      "properties": {
+        "hash_function": {
+          "enum": [
+            "MD5",
+            "SHA-1",
+            "SHA-256",
+            "SHA-512"
+          ],
+          "title": "Hash Function",
+          "type": "string"
+        },
+        "hash_value": {
+          "title": "Hash Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hash_function",
+        "hash_value"
+      ],
+      "title": "FileHash",
+      "type": "object"
+    },
+    "When_database_type___absent": {
+      "additionalProperties": false,
+      "properties": {
+        "kmer_len": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "K-mer length in BP",
+          "type": "integer"
+        },
+        "minimizer_len": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Minimizer length",
+          "type": "integer"
+        },
+        "minimizer_spaces": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Minimizer spaces",
+          "type": "integer"
+        },
+        "load_factor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "default": null,
+          "description": "Proportion of the hash table to be populated",
+          "gx_max": 1.0,
+          "gx_min": 0.0,
+          "gx_type": "gx_float",
+          "title": "Load factor",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "clean": {
+          "default": null,
+          "gx_type": "gx_boolean",
+          "title": "Clean up extra files. Note: If the extra files are removed this DB cannot be used to build a bracken DB!",
+          "type": "boolean"
+        }
+      },
+      "title": "When database_type is absent",
+      "type": "object"
+    },
+    "When_database_type_amplicon_prebuilt": {
+      "additionalProperties": false,
+      "properties": {
+        "database_type": {
+          "const": "amplicon_prebuilt",
+          "title": "Database Type",
+          "type": "string"
+        },
+        "prebuilt": {
+          "$ref": "#/$defs/galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__3",
+          "default": null,
+          "gx_options": [
+            {
+              "label": "Greengenes 13.5",
+              "selected": false,
+              "value": "16S_Greengenes13.5_20200326"
+            },
+            {
+              "label": "RDP 11.5",
+              "selected": false,
+              "value": "16S_RDP11.5_20200326"
+            },
+            {
+              "label": "Silva 132",
+              "selected": false,
+              "value": "16S_Silva132_20200326"
+            },
+            {
+              "label": "Silva 138",
+              "selected": false,
+              "value": "16S_Silva138_20200326"
+            }
+          ],
+          "gx_test_label": "Select pre-built database to download",
+          "gx_type": "gx_conditional"
+        }
+      },
+      "title": "When database_type = amplicon_prebuilt",
+      "type": "object",
+      "required": [
+        "database_type"
+      ]
+    },
+    "When_database_type_custom": {
+      "additionalProperties": false,
+      "properties": {
+        "database_type": {
+          "const": "custom",
+          "title": "Database Type",
+          "type": "string"
+        },
+        "custom_fasta": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "dce": "#/$defs/DataRequestDce",
+                  "hda": "#/$defs/DataRequestHda",
+                  "ld": "#/$defs/DataRequestLd",
+                  "ldda": "#/$defs/DataRequestLdda",
+                  "url": "#/$defs/DataRequestUri"
+                },
+                "propertyName": "src"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/DataRequestHda"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestLdda"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestLd"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestDce"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestUri"
+                }
+              ]
+            },
+            {
+              "$ref": "#/$defs/BatchRequest"
+            }
+          ],
+          "gx_extensions": [
+            "fasta"
+          ],
+          "gx_multiple": false,
+          "gx_type": "gx_data",
+          "title": "Select history item"
+        },
+        "custom_database_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "gx_area": false,
+          "gx_type": "gx_text",
+          "title": "Name for this database"
+        },
+        "custom_source_info": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Concise description of how this build has been sourced. This description will be appended (in parentheses) to the user-facing name of the build. Example: https://doi.org/10.5281/zenodo.8339822, from v1 assembly_summary.txt sequences",
+          "gx_area": false,
+          "gx_type": "gx_text",
+          "title": "Database source info"
+        },
+        "skip_maps": {
+          "default": null,
+          "gx_type": "gx_boolean",
+          "title": "Skip downloading accession number to taxid maps during taxonomy download.",
+          "type": "boolean"
+        },
+        "kmer_len": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "K-mer length in BP",
+          "type": "integer"
+        },
+        "minimizer_len": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Minimizer length",
+          "type": "integer"
+        },
+        "minimizer_spaces": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Minimizer spaces",
+          "type": "integer"
+        },
+        "load_factor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "default": null,
+          "description": "Proportion of the hash table to be populated",
+          "gx_max": 1.0,
+          "gx_min": 0.0,
+          "gx_type": "gx_float",
+          "title": "Load factor",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "clean": {
+          "default": null,
+          "gx_type": "gx_boolean",
+          "title": "Clean up extra files. Note: If the extra files are removed this DB cannot be used to build a bracken DB!",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "custom_fasta",
+        "database_type"
+      ],
+      "title": "When database_type = custom",
+      "type": "object"
+    },
+    "When_database_type_minikraken": {
+      "additionalProperties": false,
+      "properties": {
+        "database_type": {
+          "const": "minikraken",
+          "title": "Database Type",
+          "type": "string"
+        },
+        "minikraken2_version": {
+          "anyOf": [
+            {
+              "const": "v2",
+              "type": "string"
+            },
+            {
+              "const": "v1",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Version 2",
+              "selected": false,
+              "value": "v2"
+            },
+            {
+              "label": "Version 1",
+              "selected": false,
+              "value": "v1"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select MiniKraken2 database version to download"
+        }
+      },
+      "title": "When database_type = minikraken",
+      "type": "object",
+      "required": [
+        "database_type"
+      ]
+    },
+    "When_database_type_special": {
+      "additionalProperties": false,
+      "properties": {
+        "database_type": {
+          "const": "special",
+          "title": "Database Type",
+          "type": "string"
+        },
+        "special_database_type": {
+          "anyOf": [
+            {
+              "const": "greengenes",
+              "type": "string"
+            },
+            {
+              "const": "silva",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Greengenes",
+              "selected": false,
+              "value": "greengenes"
+            },
+            {
+              "label": "Silva",
+              "selected": false,
+              "value": "silva"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select database to build"
+        },
+        "kmer_len": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "K-mer length in BP",
+          "type": "integer"
+        },
+        "minimizer_len": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Minimizer length",
+          "type": "integer"
+        },
+        "minimizer_spaces": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Minimizer spaces",
+          "type": "integer"
+        },
+        "load_factor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "default": null,
+          "description": "Proportion of the hash table to be populated",
+          "gx_max": 1.0,
+          "gx_min": 0.0,
+          "gx_type": "gx_float",
+          "title": "Load factor",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "clean": {
+          "default": null,
+          "gx_type": "gx_boolean",
+          "title": "Clean up extra files. Note: If the extra files are removed this DB cannot be used to build a bracken DB!",
+          "type": "boolean"
+        }
+      },
+      "title": "When database_type = special",
+      "type": "object",
+      "required": [
+        "database_type"
+      ]
+    },
+    "When_database_type_special_prebuilt": {
+      "additionalProperties": false,
+      "properties": {
+        "database_type": {
+          "const": "special_prebuilt",
+          "title": "Database Type",
+          "type": "string"
+        },
+        "prebuilt": {
+          "$ref": "#/$defs/galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__2",
+          "default": null,
+          "gx_options": [
+            {
+              "label": "Very large collection, inclusive of GenBank, RefSeq, TPA and PDB (October, 2025)",
+              "selected": false,
+              "value": "core_nt_20251015"
+            },
+            {
+              "label": "Very large collection, inclusive of GenBank, RefSeq, TPA and PDB (July, 2025)",
+              "selected": false,
+              "value": "core_nt_20250609"
+            },
+            {
+              "label": "Very large collection, inclusive of GenBank, RefSeq, TPA and PDB (December, 2024)",
+              "selected": false,
+              "value": "core_nt_20241228"
+            },
+            {
+              "label": "Very large collection, inclusive of GenBank, RefSeq, TPA and PDB (September, 2024)",
+              "selected": false,
+              "value": "core_nt_20240904"
+            },
+            {
+              "label": "GTDB v226 (Bacterial and archaeal; ~497 GB) (July, 2025)",
+              "selected": false,
+              "value": "gtdb_genome_reps_20250609"
+            },
+            {
+              "label": "GTDB v220 (Bacterial and archaeal; ~644 GB) (December 13, 2024)",
+              "selected": false,
+              "value": "gtdb_genome_reps_20241109"
+            },
+            {
+              "label": "EuPathDB-46 (April 18, 2023)",
+              "selected": false,
+              "value": "eupathdb48_20230407"
+            },
+            {
+              "label": "EuPathDB-46 (November 13, 2020)",
+              "selected": false,
+              "value": "eupathdb48_20201113"
+            }
+          ],
+          "gx_test_label": "Select pre-built database to download",
+          "gx_type": "gx_conditional"
+        }
+      },
+      "title": "When database_type = special_prebuilt",
+      "type": "object",
+      "required": [
+        "database_type"
+      ]
+    },
+    "When_database_type_standard_local_build": {
+      "additionalProperties": false,
+      "properties": {
+        "database_type": {
+          "const": "standard_local_build",
+          "title": "Database Type",
+          "type": "string"
+        },
+        "kmer_len": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "K-mer length in BP",
+          "type": "integer"
+        },
+        "minimizer_len": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Minimizer length",
+          "type": "integer"
+        },
+        "minimizer_spaces": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Minimizer spaces",
+          "type": "integer"
+        },
+        "load_factor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "default": null,
+          "description": "Proportion of the hash table to be populated",
+          "gx_max": 1.0,
+          "gx_min": 0.0,
+          "gx_type": "gx_float",
+          "title": "Load factor",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "clean": {
+          "default": null,
+          "gx_type": "gx_boolean",
+          "title": "Clean up extra files. Note: If the extra files are removed this DB cannot be used to build a bracken DB!",
+          "type": "boolean"
+        }
+      },
+      "title": "When database_type = standard_local_build",
+      "type": "object",
+      "required": [
+        "database_type"
+      ]
+    },
+    "When_database_type_standard_prebuilt": {
+      "additionalProperties": false,
+      "properties": {
+        "database_type": {
+          "const": "standard_prebuilt",
+          "title": "Database Type",
+          "type": "string"
+        },
+        "prebuilt": {
+          "$ref": "#/$defs/galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__1",
+          "default": null,
+          "gx_options": [
+            {
+              "label": "June 26, 2026",
+              "selected": false,
+              "value": "2026-06-26"
+            },
+            {
+              "label": "February 26, 2026",
+              "selected": false,
+              "value": "2026-02-26"
+            },
+            {
+              "label": "October 15, 2025",
+              "selected": false,
+              "value": "2025-10-15"
+            },
+            {
+              "label": "July 14, 2025",
+              "selected": false,
+              "value": "2025-07-14"
+            },
+            {
+              "label": "April 2, 2025",
+              "selected": false,
+              "value": "2025-04-02"
+            },
+            {
+              "label": "December 28, 2024",
+              "selected": false,
+              "value": "2024-12-28"
+            },
+            {
+              "label": "September 4, 2024",
+              "selected": false,
+              "value": "2024-09-04"
+            },
+            {
+              "label": "June 5, 2024",
+              "selected": false,
+              "value": "2024-06-05"
+            },
+            {
+              "label": "January 12, 2024",
+              "selected": false,
+              "value": "2024-01-12"
+            },
+            {
+              "label": "June 5, 2023",
+              "selected": false,
+              "value": "2023-06-05"
+            },
+            {
+              "label": "June 7, 2022",
+              "selected": false,
+              "value": "2022-06-07"
+            },
+            {
+              "label": "May 17, 2021",
+              "selected": false,
+              "value": "2021-05-17"
+            },
+            {
+              "label": "January 27, 2021",
+              "selected": false,
+              "value": "2021-01-27"
+            },
+            {
+              "label": "December 2, 2020",
+              "selected": false,
+              "value": "2020-12-02"
+            },
+            {
+              "label": "September 19, 2020",
+              "selected": false,
+              "value": "2020-09-19"
+            }
+          ],
+          "gx_test_label": "Select index build date",
+          "gx_type": "gx_conditional"
+        }
+      },
+      "title": "When database_type = standard_prebuilt",
+      "type": "object",
+      "required": [
+        "database_type"
+      ]
+    },
+    "When_prebuilt_date_2020-09-19": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2020-09-19",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq indexes to download"
+        }
+      },
+      "title": "When prebuilt_date = 2020-09-19",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2020-12-02": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2020-12-02",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2020-12-02",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2021-01-27": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2021-01-27",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2021-01-27",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2021-05-17": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2021-05-17",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2021-05-17",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2022-06-07": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2022-06-07",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2022-06-07",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2023-06-05": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2023-06-05",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2023-06-05",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2024-01-12": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2024-01-12",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2024-01-12",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2024-06-05": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2024-06-05",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2024-06-05",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2024-09-04": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2024-09-04",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2024-09-04",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2024-12-28": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2024-12-28",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2024-12-28",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2025-04-02": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2025-04-02",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2025-04-02",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2025-07-14": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2025-07-14",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2025-07-14",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2025-10-15": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2025-10-15",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2025-10-15",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2026-02-26": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2026-02-26",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2026-02-26",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date_2026-06-26": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_date": {
+          "const": "2026-06-26",
+          "title": "Prebuilt Date",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date = 2026-06-26",
+      "type": "object",
+      "required": [
+        "prebuilt_date"
+      ]
+    },
+    "When_prebuilt_date___absent": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_db": {
+          "anyOf": [
+            {
+              "const": "viral",
+              "type": "string"
+            },
+            {
+              "const": "minusb",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "standard_08gb",
+              "type": "string"
+            },
+            {
+              "const": "standard_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspf_16gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_08gb",
+              "type": "string"
+            },
+            {
+              "const": "pluspfp_16gb",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "Viral (viral; ~0.5 GB)",
+              "selected": false,
+              "value": "viral"
+            },
+            {
+              "label": "MinusB (archaea, viral, plasmid, human, UniVec_Core; ~8 GB)",
+              "selected": false,
+              "value": "minusb"
+            },
+            {
+              "label": "Standard-Full (archaea, bacteria, viral, plasmid, human, UniVec_Core; ~50 GB)",
+              "selected": false,
+              "value": "standard"
+            },
+            {
+              "label": "Standard-8 (Standard with DB capped at 8 GB)",
+              "selected": false,
+              "value": "standard_08gb"
+            },
+            {
+              "label": "Standard-16 (Standard with DB capped at 16 GB)",
+              "selected": false,
+              "value": "standard_16gb"
+            },
+            {
+              "label": "PlusPF (Standard plus protozoa and fungi; ~50 GB)",
+              "selected": false,
+              "value": "pluspf"
+            },
+            {
+              "label": "PlusPF-8 (PlusPF with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspf_08gb"
+            },
+            {
+              "label": "PlusPF-16 (PlusPF with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspf_16gb"
+            },
+            {
+              "label": "PlusPFP (Standard plus protozoa, fungi and plant; ~129 GB)",
+              "selected": false,
+              "value": "pluspfp"
+            },
+            {
+              "label": "PlusPFP-8 (PlusPFP with DB capped at 8 GB; ~7.5 GB)",
+              "selected": false,
+              "value": "pluspfp_08gb"
+            },
+            {
+              "label": "PlusPFP-16 (PlusPFP with DB capped at 16 GB; ~15 GB)",
+              "selected": false,
+              "value": "pluspfp_16gb"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Select a prebuilt Refseq index to download"
+        }
+      },
+      "title": "When prebuilt_date is absent",
+      "type": "object"
+    },
+    "When_xyz_16S_Silva132_20200326": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "16S_Silva132_20200326",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = 16S_Silva132_20200326",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "When_xyz_16S_Silva138_20200326": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "16S_Silva138_20200326",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = 16S_Silva138_20200326",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "When_xyz___absent": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz is absent",
+      "type": "object"
+    },
+    "When_xyz_core_nt_20240904": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "core_nt_20240904",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = core_nt_20240904",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "When_xyz_core_nt_20241228": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "core_nt_20241228",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = core_nt_20241228",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "When_xyz_core_nt_20250609": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "core_nt_20250609",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = core_nt_20250609",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "When_xyz_core_nt_20251015": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "core_nt_20251015",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = core_nt_20251015",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "When_xyz_eupathdb48_20201113": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "eupathdb48_20201113",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = eupathdb48_20201113",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "When_xyz_eupathdb48_20230407": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "eupathdb48_20230407",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = eupathdb48_20230407",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "When_xyz_gtdb_genome_reps_20241109": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "gtdb_genome_reps_20241109",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = gtdb_genome_reps_20241109",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "When_xyz_gtdb_genome_reps_20250609": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "gtdb_genome_reps_20250609",
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When xyz = gtdb_genome_reps_20250609",
+      "type": "object",
+      "required": [
+        "xyz"
+      ]
+    },
+    "galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__1": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2026-06-26"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date___absent"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2026-02-26"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2025-10-15"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2025-07-14"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2025-04-02"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2024-12-28"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2024-09-04"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2024-06-05"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2024-01-12"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2023-06-05"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2022-06-07"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2021-05-17"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2021-01-27"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2020-12-02"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_date_2020-09-19"
+        }
+      ],
+      "title": "ConditionalType",
+      "discriminator": {
+        "propertyName": "prebuilt_date",
+        "mapping": {
+          "2026-06-26": "#/$defs/When_prebuilt_date_2026-06-26",
+          "2026-02-26": "#/$defs/When_prebuilt_date_2026-02-26",
+          "2025-10-15": "#/$defs/When_prebuilt_date_2025-10-15",
+          "2025-07-14": "#/$defs/When_prebuilt_date_2025-07-14",
+          "2025-04-02": "#/$defs/When_prebuilt_date_2025-04-02",
+          "2024-12-28": "#/$defs/When_prebuilt_date_2024-12-28",
+          "2024-09-04": "#/$defs/When_prebuilt_date_2024-09-04",
+          "2024-06-05": "#/$defs/When_prebuilt_date_2024-06-05",
+          "2024-01-12": "#/$defs/When_prebuilt_date_2024-01-12",
+          "2023-06-05": "#/$defs/When_prebuilt_date_2023-06-05",
+          "2022-06-07": "#/$defs/When_prebuilt_date_2022-06-07",
+          "2021-05-17": "#/$defs/When_prebuilt_date_2021-05-17",
+          "2021-01-27": "#/$defs/When_prebuilt_date_2021-01-27",
+          "2020-12-02": "#/$defs/When_prebuilt_date_2020-12-02",
+          "2020-09-19": "#/$defs/When_prebuilt_date_2020-09-19"
+        }
+      }
+    },
+    "galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__2": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/When_xyz_core_nt_20251015"
+        },
+        {
+          "$ref": "#/$defs/When_xyz___absent"
+        },
+        {
+          "$ref": "#/$defs/When_xyz_core_nt_20250609"
+        },
+        {
+          "$ref": "#/$defs/When_xyz_core_nt_20241228"
+        },
+        {
+          "$ref": "#/$defs/When_xyz_core_nt_20240904"
+        },
+        {
+          "$ref": "#/$defs/When_xyz_gtdb_genome_reps_20250609"
+        },
+        {
+          "$ref": "#/$defs/When_xyz_gtdb_genome_reps_20241109"
+        },
+        {
+          "$ref": "#/$defs/When_xyz_eupathdb48_20230407"
+        },
+        {
+          "$ref": "#/$defs/When_xyz_eupathdb48_20201113"
+        }
+      ],
+      "title": "ConditionalType",
+      "discriminator": {
+        "propertyName": "xyz",
+        "mapping": {
+          "core_nt_20251015": "#/$defs/When_xyz_core_nt_20251015",
+          "core_nt_20250609": "#/$defs/When_xyz_core_nt_20250609",
+          "core_nt_20241228": "#/$defs/When_xyz_core_nt_20241228",
+          "core_nt_20240904": "#/$defs/When_xyz_core_nt_20240904",
+          "gtdb_genome_reps_20250609": "#/$defs/When_xyz_gtdb_genome_reps_20250609",
+          "gtdb_genome_reps_20241109": "#/$defs/When_xyz_gtdb_genome_reps_20241109",
+          "eupathdb48_20230407": "#/$defs/When_xyz_eupathdb48_20230407",
+          "eupathdb48_20201113": "#/$defs/When_xyz_eupathdb48_20201113"
+        }
+      }
+    },
+    "galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__3": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/galaxy__tool_util_models__parameters__When_xyz_16S_Greengenes13__5_20200326"
+        },
+        {
+          "$ref": "#/$defs/When_xyz___absent"
+        },
+        {
+          "$ref": "#/$defs/galaxy__tool_util_models__parameters__When_xyz_16S_RDP11__5_20200326"
+        },
+        {
+          "$ref": "#/$defs/When_xyz_16S_Silva132_20200326"
+        },
+        {
+          "$ref": "#/$defs/When_xyz_16S_Silva138_20200326"
+        }
+      ],
+      "title": "ConditionalType",
+      "discriminator": {
+        "propertyName": "xyz",
+        "mapping": {
+          "16S_Silva132_20200326": "#/$defs/When_xyz_16S_Silva132_20200326",
+          "16S_Silva138_20200326": "#/$defs/When_xyz_16S_Silva138_20200326"
+        }
+      }
+    },
+    "galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__4": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/When_database_type_standard_local_build"
+        },
+        {
+          "$ref": "#/$defs/When_database_type___absent"
+        },
+        {
+          "$ref": "#/$defs/When_database_type_standard_prebuilt"
+        },
+        {
+          "$ref": "#/$defs/When_database_type_special_prebuilt"
+        },
+        {
+          "$ref": "#/$defs/When_database_type_amplicon_prebuilt"
+        },
+        {
+          "$ref": "#/$defs/When_database_type_minikraken"
+        },
+        {
+          "$ref": "#/$defs/When_database_type_special"
+        },
+        {
+          "$ref": "#/$defs/When_database_type_custom"
+        }
+      ],
+      "title": "ConditionalType",
+      "discriminator": {
+        "propertyName": "database_type",
+        "mapping": {
+          "standard_local_build": "#/$defs/When_database_type_standard_local_build",
+          "standard_prebuilt": "#/$defs/When_database_type_standard_prebuilt",
+          "special_prebuilt": "#/$defs/When_database_type_special_prebuilt",
+          "amplicon_prebuilt": "#/$defs/When_database_type_amplicon_prebuilt",
+          "minikraken": "#/$defs/When_database_type_minikraken",
+          "special": "#/$defs/When_database_type_special",
+          "custom": "#/$defs/When_database_type_custom"
+        }
+      }
+    },
+    "galaxy__tool_util_models__parameters__When_xyz_16S_Greengenes13__5_20200326": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "16S_Greengenes13.5_20200326",
+          "default": null,
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When_xyz_16S_Greengenes13.5_20200326",
+      "type": "object"
+    },
+    "galaxy__tool_util_models__parameters__When_xyz_16S_RDP11__5_20200326": {
+      "additionalProperties": false,
+      "properties": {
+        "xyz": {
+          "const": "16S_RDP11.5_20200326",
+          "default": null,
+          "title": "Xyz",
+          "type": "string"
+        },
+        "prebuilt_db": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Db",
+          "type": "string"
+        },
+        "prebuilt_date": {
+          "default": null,
+          "gx_type": "gx_hidden",
+          "title": "Prebuilt Date",
+          "type": "string"
+        }
+      },
+      "title": "When_xyz_16S_RDP11.5_20200326",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "database_type": {
+      "$ref": "#/$defs/galaxy__tool_util_models__parameters__ConditionalParameterModel__pydantic_template___locals___ConditionalType__4",
+      "default": null,
+      "gx_options": [
+        {
+          "label": "Standard, Local Build",
+          "selected": false,
+          "value": "standard_local_build"
+        },
+        {
+          "label": "Pre-Built Refseq indexes",
+          "selected": false,
+          "value": "standard_prebuilt"
+        },
+        {
+          "label": "MiniKraken",
+          "selected": false,
+          "value": "minikraken"
+        },
+        {
+          "label": "Special Pre-Built indexes",
+          "selected": false,
+          "value": "special_prebuilt"
+        },
+        {
+          "label": "16S Pre-Built indexes",
+          "selected": false,
+          "value": "amplicon_prebuilt"
+        },
+        {
+          "label": "Special",
+          "selected": false,
+          "value": "special"
+        },
+        {
+          "label": "Custom",
+          "selected": false,
+          "value": "custom"
+        }
+      ],
+      "gx_test_label": "Database Type",
+      "gx_type": "gx_conditional"
+    },
+    "run_test_command": {
+      "gx_type": "gx_hidden",
+      "title": "Run Test Command",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_test_command"
+  ],
+  "title": "DynamicModelForTool",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

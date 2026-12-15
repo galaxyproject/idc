@@ -1,0 +1,227 @@
+{
+  "$defs": {
+    "ConditionalType": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/When_prebuilt_no"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt___absent"
+        },
+        {
+          "$ref": "#/$defs/When_prebuilt_yes"
+        }
+      ],
+      "title": "ConditionalType",
+      "discriminator": {
+        "propertyName": "prebuilt",
+        "mapping": {
+          "no": "#/$defs/When_prebuilt_no",
+          "yes": "#/$defs/When_prebuilt_yes"
+        }
+      }
+    },
+    "When_prebuilt___absent": {
+      "additionalProperties": false,
+      "properties": {
+        "kmer_len": {
+          "default": null,
+          "description": "The K-mer length of the bracken DB should be identical to the K-mer length used to build the kraken2 DB.",
+          "gx_max": 256,
+          "gx_min": 8,
+          "gx_type": "gx_integer",
+          "maximum": 256,
+          "minimum": 8,
+          "title": "K-mer length",
+          "type": "integer"
+        },
+        "read_len": {
+          "default": null,
+          "description": "The read length of the bracken DB should be the same as the length of the reads to be analysis (one read in case of paired reads).",
+          "gx_max": 1000,
+          "gx_min": 8,
+          "gx_type": "gx_integer",
+          "maximum": 1000,
+          "minimum": 8,
+          "title": "Read length",
+          "type": "integer"
+        }
+      },
+      "title": "When prebuilt is absent",
+      "type": "object"
+    },
+    "When_prebuilt_no": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt": {
+          "const": "no",
+          "title": "Prebuilt",
+          "type": "string"
+        },
+        "kmer_len": {
+          "default": null,
+          "description": "The K-mer length of the bracken DB should be identical to the K-mer length used to build the kraken2 DB.",
+          "gx_max": 256,
+          "gx_min": 8,
+          "gx_type": "gx_integer",
+          "maximum": 256,
+          "minimum": 8,
+          "title": "K-mer length",
+          "type": "integer"
+        },
+        "read_len": {
+          "default": null,
+          "description": "The read length of the bracken DB should be the same as the length of the reads to be analysis (one read in case of paired reads).",
+          "gx_max": 1000,
+          "gx_min": 8,
+          "gx_type": "gx_integer",
+          "maximum": 1000,
+          "minimum": 8,
+          "title": "Read length",
+          "type": "integer"
+        }
+      },
+      "title": "When prebuilt = no",
+      "type": "object",
+      "required": [
+        "prebuilt"
+      ]
+    },
+    "When_prebuilt_yes": {
+      "additionalProperties": false,
+      "properties": {
+        "prebuilt": {
+          "const": "yes",
+          "title": "Prebuilt",
+          "type": "string"
+        },
+        "read_len": {
+          "anyOf": [
+            {
+              "const": "50",
+              "type": "string"
+            },
+            {
+              "const": "75",
+              "type": "string"
+            },
+            {
+              "const": "100",
+              "type": "string"
+            },
+            {
+              "const": "150",
+              "type": "string"
+            },
+            {
+              "const": "200",
+              "type": "string"
+            },
+            {
+              "const": "250",
+              "type": "string"
+            },
+            {
+              "const": "300",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "description": "The read length of the bracken DB should be the same as the length of the reads to be analysis (one read in case of paired reads). The prebuilt DBs where built using the same K-mer length as the kraken2 DB.",
+          "gx_multiple": false,
+          "gx_options": [
+            {
+              "label": "50",
+              "selected": false,
+              "value": "50"
+            },
+            {
+              "label": "75",
+              "selected": false,
+              "value": "75"
+            },
+            {
+              "label": "100",
+              "selected": true,
+              "value": "100"
+            },
+            {
+              "label": "150",
+              "selected": false,
+              "value": "150"
+            },
+            {
+              "label": "200",
+              "selected": false,
+              "value": "200"
+            },
+            {
+              "label": "250",
+              "selected": false,
+              "value": "250"
+            },
+            {
+              "label": "300",
+              "selected": false,
+              "value": "300"
+            }
+          ],
+          "gx_type": "gx_select",
+          "title": "Read length"
+        }
+      },
+      "title": "When prebuilt = yes",
+      "type": "object",
+      "required": [
+        "prebuilt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kraken_db": {
+      "default": null,
+      "gx_multiple": false,
+      "gx_type": "gx_select",
+      "title": "Kraken Db",
+      "type": "string"
+    },
+    "check_prebuilt": {
+      "$ref": "#/$defs/ConditionalType",
+      "default": null,
+      "gx_options": [
+        {
+          "label": "No",
+          "selected": false,
+          "value": "no"
+        },
+        {
+          "label": "Yes",
+          "selected": false,
+          "value": "yes"
+        }
+      ],
+      "gx_test_help": "Use existing pre-built DB. This only works for kraken DBs, that already contain additional bracken DBs. This is the case for DBs downloaded from https://benlangmead.github.io/aws-indexes/k2.",
+      "gx_test_label": "Use Pre-built DB",
+      "gx_type": "gx_conditional"
+    },
+    "database_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "If left empty a name will be constructed from the name of the Kraken2 database suffixed by info on read and k-mer length. Otherwise please add a clear reference to the corresponding kraken2 DB the read length and kmer length to the name.",
+      "gx_area": false,
+      "gx_type": "gx_text",
+      "title": "Database Name"
+    }
+  },
+  "title": "DynamicModelForTool",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
