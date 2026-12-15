@@ -6,7 +6,7 @@
 # Chained build: the data manager's only input ("Cached database with lineage")
 # is a select over the busco_database data table, so the build workflow first
 # produces the all_odb12.2 bundle and feeds its value into this step.
-tool_id: toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/busco_fetcher_options/6.1.0+galaxy0
+tool_id: toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/busco_fetcher_options/6.1.0+galaxy1
 data_tables:
   - busco_database_options
 depends_on:
