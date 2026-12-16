@@ -1,0 +1,604 @@
+{
+  "$defs": {
+    "BatchDataDceInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "dce",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "map_over_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map Over Type"
+        }
+      },
+      "required": [
+        "src",
+        "id"
+      ],
+      "title": "BatchDataDceInstance",
+      "type": "object"
+    },
+    "BatchDataHdcaInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "hdca",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "map_over_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map Over Type"
+        }
+      },
+      "required": [
+        "src",
+        "id"
+      ],
+      "title": "BatchDataHdcaInstance",
+      "type": "object"
+    },
+    "BatchDataNonCollectionInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "enum": [
+            "hda",
+            "ldda"
+          ],
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "id"
+      ],
+      "title": "BatchDataNonCollectionInstance",
+      "type": "object"
+    },
+    "BatchRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "__class__": {
+          "const": "Batch",
+          "title": "Class",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "dce": "#/$defs/BatchDataDceInstance",
+                "hda": "#/$defs/BatchDataNonCollectionInstance",
+                "hdca": "#/$defs/BatchDataHdcaInstance",
+                "ldda": "#/$defs/BatchDataNonCollectionInstance"
+              },
+              "propertyName": "src"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/BatchDataHdcaInstance"
+              },
+              {
+                "$ref": "#/$defs/BatchDataDceInstance"
+              },
+              {
+                "$ref": "#/$defs/BatchDataNonCollectionInstance"
+              }
+            ]
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "linked": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linked"
+        }
+      },
+      "required": [
+        "__class__",
+        "values"
+      ],
+      "title": "BatchRequest",
+      "type": "object"
+    },
+    "ConditionalType": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/When_adv_param_select_no"
+        },
+        {
+          "$ref": "#/$defs/When_adv_param_select___absent"
+        },
+        {
+          "$ref": "#/$defs/When_adv_param_select_yes"
+        }
+      ],
+      "title": "ConditionalType",
+      "discriminator": {
+        "propertyName": "adv_param_select",
+        "mapping": {
+          "no": "#/$defs/When_adv_param_select_no",
+          "yes": "#/$defs/When_adv_param_select_yes"
+        }
+      }
+    },
+    "DataRequestDce": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "dce",
+          "default": "dce",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DataRequestDce",
+      "type": "object"
+    },
+    "DataRequestHda": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "hda",
+          "default": "hda",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DataRequestHda",
+      "type": "object"
+    },
+    "DataRequestLd": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "ld",
+          "deprecated": true,
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "id"
+      ],
+      "title": "DataRequestLd",
+      "type": "object"
+    },
+    "DataRequestLdda": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "const": "ldda",
+          "default": "ldda",
+          "title": "Src",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DataRequestLdda",
+      "type": "object"
+    },
+    "DataRequestUri": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "ext": {
+          "title": "Ext",
+          "type": "string"
+        },
+        "dbkey": {
+          "default": "?",
+          "title": "Dbkey",
+          "type": "string"
+        },
+        "deferred": {
+          "default": false,
+          "title": "Deferred",
+          "type": "boolean"
+        },
+        "created_from_basename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created From Basename"
+        },
+        "info": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Info"
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tags"
+        },
+        "hashes": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/FileHash"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hashes"
+        },
+        "space_to_tab": {
+          "default": false,
+          "title": "Space To Tab",
+          "type": "boolean"
+        },
+        "to_posix_lines": {
+          "default": false,
+          "title": "To Posix Lines",
+          "type": "boolean"
+        },
+        "src": {
+          "const": "url",
+          "default": "url",
+          "title": "Src",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "ext"
+      ],
+      "title": "DataRequestUri",
+      "type": "object"
+    },
+    "FileHash": {
+      "additionalProperties": false,
+      "properties": {
+        "hash_function": {
+          "enum": [
+            "MD5",
+            "SHA-1",
+            "SHA-256",
+            "SHA-512"
+          ],
+          "title": "Hash Function",
+          "type": "string"
+        },
+        "hash_value": {
+          "title": "Hash Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hash_function",
+        "hash_value"
+      ],
+      "title": "FileHash",
+      "type": "object"
+    },
+    "When_adv_param_select___absent": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "When adv_param_select is absent",
+      "type": "object"
+    },
+    "When_adv_param_select_no": {
+      "additionalProperties": false,
+      "properties": {
+        "adv_param_select": {
+          "const": "no",
+          "title": "Adv Param Select",
+          "type": "string"
+        }
+      },
+      "title": "When adv_param_select = no",
+      "type": "object",
+      "required": [
+        "adv_param_select"
+      ]
+    },
+    "When_adv_param_select_yes": {
+      "additionalProperties": false,
+      "properties": {
+        "adv_param_select": {
+          "const": "yes",
+          "title": "Adv Param Select",
+          "type": "string"
+        },
+        "bmax": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Maximum number of suffixes allowed in a block",
+          "type": "integer"
+        },
+        "bmaxdivn": {
+          "default": null,
+          "gx_type": "gx_integer",
+          "title": "Maximum number of suffixes allowed in a block, expressed as a fraction of the length of the reference",
+          "type": "integer"
+        },
+        "dcv": {
+          "default": null,
+          "description": "A larger period yields less memory overhead, but may make suffix sorting slower, especially if repeats are present. Must be a power of 2 no greater than 4096",
+          "gx_max": 4096,
+          "gx_min": 2,
+          "gx_type": "gx_integer",
+          "maximum": 4096,
+          "minimum": 2,
+          "title": "Period for the difference-cover sample",
+          "type": "integer"
+        },
+        "offrate": {
+          "default": null,
+          "description": "To map alignments back to positions on the reference sequences, it's necessary to annotate (\"mark\") some or all of the Burrows-Wheeler rows with their corresponding location on the genome. This parameter governs how many rows get marked: the indexer will mark every 2^<int> rows. Marking more rows makes reference-position lookups faster, but requires more memory to hold the annotations at runtime. The default is 4 (every 16th row is marked; for human genome, annotations occupy about 680 megabytes)",
+          "gx_type": "gx_integer",
+          "title": "Mark rows in the Burrows-Wheeler transform",
+          "type": "integer"
+        },
+        "snps": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "dce": "#/$defs/DataRequestDce",
+                  "hda": "#/$defs/DataRequestHda",
+                  "ld": "#/$defs/DataRequestLd",
+                  "ldda": "#/$defs/DataRequestLdda",
+                  "url": "#/$defs/DataRequestUri"
+                },
+                "propertyName": "src"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/DataRequestHda"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestLdda"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestLd"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestDce"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestUri"
+                }
+              ]
+            },
+            {
+              "$ref": "#/$defs/BatchRequest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "If you include SNPs or splice sites and exons, building an index on the human genome will consume up to 200GB RAM as index building involves a graph construction",
+          "gx_extensions": [
+            "tabular",
+            "vcf"
+          ],
+          "gx_multiple": false,
+          "gx_type": "gx_data",
+          "title": "Provide a list of SNPs in the UCSC dbSNP or VCF format"
+        },
+        "gtf_input": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "dce": "#/$defs/DataRequestDce",
+                  "hda": "#/$defs/DataRequestHda",
+                  "ld": "#/$defs/DataRequestLd",
+                  "ldda": "#/$defs/DataRequestLdda",
+                  "url": "#/$defs/DataRequestUri"
+                },
+                "propertyName": "src"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/DataRequestHda"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestLdda"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestLd"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestDce"
+                },
+                {
+                  "$ref": "#/$defs/DataRequestUri"
+                }
+              ]
+            },
+            {
+              "$ref": "#/$defs/BatchRequest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "If you include SNPs or splice sites and exons, building an index on the human genome will consume up to 200GB RAM as index building involves a graph construction",
+          "gx_extensions": [
+            "gtf"
+          ],
+          "gx_multiple": false,
+          "gx_type": "gx_data",
+          "title": "Provide a GTF file for HISAT2 to extract splice sites from"
+        }
+      },
+      "title": "When adv_param_select = yes",
+      "type": "object",
+      "required": [
+        "adv_param_select"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "all_fasta_source": {
+      "default": null,
+      "gx_multiple": false,
+      "gx_type": "gx_select",
+      "title": "Source FASTA Sequence",
+      "type": "string"
+    },
+    "advanced": {
+      "$ref": "#/$defs/ConditionalType",
+      "default": null,
+      "gx_options": [
+        {
+          "label": "Use defaults",
+          "selected": false,
+          "value": "no"
+        },
+        {
+          "label": "Fine-tune indexing parameters",
+          "selected": false,
+          "value": "yes"
+        }
+      ],
+      "gx_test_label": "Advanced parameters",
+      "gx_type": "gx_conditional",
+      "title": "Advanced parameters"
+    },
+    "sequence_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "gx_area": false,
+      "gx_type": "gx_text",
+      "title": "Name of sequence"
+    },
+    "sequence_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "gx_area": false,
+      "gx_type": "gx_text",
+      "title": "ID for sequence"
+    }
+  },
+  "title": "DynamicModelForTool",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

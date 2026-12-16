@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# Rainbow trout (Oncorhynchus mykiss) RefSeq reference genome ASM5762802v1,
+# chromosome-level, released 2026-05-19. Fetched from NCBI's FTP because the
+# data manager's "NCBI" source only resolves nucleotide accessions via togows,
+# not genome assembly accessions.
+tool_id: toolshed.g2.bx.psu.edu/repos/devteam/data_manager_fetch_genome_dbkeys_all_fasta/data_manager_fetch_genome_all_fasta_dbkey/0.0.6
+data_tables:
+  - all_fasta
+  - __dbkeys__
+params:
+  dbkey_source:
+    dbkey_source_selector: new
+    dbkey: GCF_057628025.1
+    dbkey_name: "Oncorhynchus mykiss (ASM5762802v1)"
+  reference_source:
+    reference_source_selector: url
+    user_url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/057/628/025/GCF_057628025.1_ASM5762802v1/GCF_057628025.1_ASM5762802v1_genomic.fna.gz"
+  sequence_id: GCF_057628025.1
+  sequence_name: "Oncorhynchus mykiss (ASM5762802v1)"
+description: Rainbow trout (Oncorhynchus mykiss) reference genome ASM5762802v1 (RefSeq GCF_057628025.1)
