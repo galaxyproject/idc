@@ -75,7 +75,10 @@ there.
 
 The build starts by itself on merge. It runs planemo with `--no_use_cache`,
 because Galaxy's job cache could otherwise hand back a copy of an earlier,
-possibly broken, bundle instead of running the data manager again. Builds take
+possibly broken, bundle instead of running the data manager again. A manual
+`build.yml` run can set `use_job_cache` to reuse finished jobs with identical
+inputs, for example a verified upstream download in a chained build when only
+the downstream step failed. Check the bundle as usual afterwards. Builds take
 minutes for small databases and hours for large ones. A maintainer then checks
 the bundle through its index,
 `GET /api/datasets/<id>/display?filename=_gx_data_bundle_index.json`, where the
