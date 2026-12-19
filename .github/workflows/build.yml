@@ -30,6 +30,11 @@ on:
         type: boolean
         required: false
         default: false
+      use_job_cache:
+        description: "Reuse finished Galaxy jobs with identical inputs, e.g. a verified upstream download, instead of re-running them"
+        type: boolean
+        required: false
+        default: false
       pull_request:
         description: "Merged request PR to receive invocation links for a manual rebuild (optional)"
         required: false
@@ -95,6 +100,7 @@ jobs:
           TEST_API_KEY: ${{ secrets.TEST_API_KEY }}
           GALAXY_API_KEY: ${{ secrets.TEST_API_KEY }}
           REBUILD_REQUEST: ${{ inputs.rebuild_request }}
+          USE_JOB_CACHE: ${{ inputs.use_job_cache }}
         run: |
           set -euo pipefail
           if [ ! -s requests.txt ]; then echo "Nothing to build."; exit 0; fi
@@ -116,13 +122,17 @@ jobs:
             fi
             # --no_use_cache: a rebuild must actually re-run the data manager;
             # planemo defaults to Galaxy's job cache, which would hand back a
-            # copy of an earlier (possibly stale/broken) bundle instead.
+            # copy of an earlier (possibly stale/broken) bundle instead. A
+            # manual run can opt in with use_job_cache, e.g. to reuse a verified
+            # upstream download when only the downstream step has to run again.
+            cache=(--no_use_cache)
+            if [ "$USE_JOB_CACHE" = "true" ]; then cache=(); fi
             run_status=0
             planemo run "$b/workflow.gxwf.yml" "$b/job.yml" \
               --galaxy_url https://test.galaxyproject.org \
               --galaxy_user_key "$TEST_API_KEY" \
               --history_name "$history_name" \
-              --tags idc --no_wait --no_use_cache \
+              --tags idc --no_wait "${cache[@]}" \
               --test_output_json "$b/run-report.json" || run_status=$?
             if [ -f "$b/run-report.json" ]; then
               python scripts/share_build_invocation.py \
