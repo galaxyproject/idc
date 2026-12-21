@@ -837,7 +837,15 @@ function do_import_remote() {
         log "Nothing to import"
         PUBLISH=false
     fi
-    $PUBLISH && publish_transaction || abort_transaction
+    # Not `$PUBLISH && publish_transaction || abort_transaction`: bash ignores
+    # set -e inside a function run on the left of || , so a failed publish
+    # would fall through, leave the transaction open and report success. Here
+    # it exits, and trap_handler aborts the transaction.
+    if $PUBLISH; then
+        publish_transaction
+    else
+        abort_transaction
+    fi
     stop_ssh_control
 }
 
