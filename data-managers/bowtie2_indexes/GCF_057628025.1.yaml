@@ -6,6 +6,8 @@ data_tables:
   - bowtie2_indexes
 params:
   sequence_id: GCF_057628025.1
+  # IDC serves no tophat2_indexes table; the data manager adds a row to it by default.
+  tophat2: false
 depends_on:
   all_fasta: "GCF_057628025.1"
 description: Bowtie2 index of rainbow trout (Oncorhynchus mykiss) genome ASM5762802v1 (GCF_057628025.1)
