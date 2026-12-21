@@ -17,4 +17,8 @@ params:
     user_url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/057/628/025/GCF_057628025.1_ASM5762802v1/GCF_057628025.1_ASM5762802v1_genomic.fna.gz"
   sequence_id: GCF_057628025.1
   sequence_name: "Oncorhynchus mykiss (ASM5762802v1)"
+# refget fasta digest of the gunzipped NCBI FASTA, which the data manager writes
+# unchanged (no sha256 pin, so a rewrapped NCBI file still matches).
+seqcol:
+  GCF_057628025.1.fa: Kco0JvPSjjXsqxLK7U4W2hN5J16f-tv_
 description: Rainbow trout (Oncorhynchus mykiss) reference genome ASM5762802v1 (RefSeq GCF_057628025.1)
