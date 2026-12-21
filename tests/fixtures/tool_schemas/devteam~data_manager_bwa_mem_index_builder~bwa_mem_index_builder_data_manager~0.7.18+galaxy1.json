@@ -1,0 +1,89 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "all_fasta_source": {
+      "default": null,
+      "gx_multiple": false,
+      "gx_type": "gx_select",
+      "title": "Source FASTA Sequence",
+      "type": "string"
+    },
+    "sequence_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "gx_area": false,
+      "gx_type": "gx_text",
+      "title": "Name of sequence"
+    },
+    "sequence_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "gx_area": false,
+      "gx_type": "gx_text",
+      "title": "ID for sequence"
+    },
+    "index_algorithm": {
+      "anyOf": [
+        {
+          "const": "automatic",
+          "type": "string"
+        },
+        {
+          "const": "is",
+          "type": "string"
+        },
+        {
+          "const": "bwtsw",
+          "type": "string"
+        },
+        {
+          "const": "rb2",
+          "type": "string"
+        }
+      ],
+      "default": null,
+      "gx_multiple": false,
+      "gx_options": [
+        {
+          "label": "Guess automatically (2GB cut-off)",
+          "selected": true,
+          "value": "automatic"
+        },
+        {
+          "label": "IS linear-time algorithm (for small genomes)",
+          "selected": false,
+          "value": "is"
+        },
+        {
+          "label": "BWT-SW (for large genomes)",
+          "selected": false,
+          "value": "bwtsw"
+        },
+        {
+          "label": "RB2",
+          "selected": false,
+          "value": "rb2"
+        }
+      ],
+      "gx_type": "gx_select",
+      "title": "Algorithm for constructing BWT index"
+    }
+  },
+  "title": "DynamicModelForTool",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

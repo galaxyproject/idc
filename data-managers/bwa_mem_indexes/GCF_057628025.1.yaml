@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/galaxyproject/idc/main/schemas/request.schema.json
+# BWA-MEM index of the rainbow trout (Oncorhynchus mykiss) RefSeq genome
+# ASM5762802v1 (GCF_057628025.1).
+tool_id: toolshed.g2.bx.psu.edu/repos/devteam/data_manager_bwa_mem_index_builder/bwa_mem_index_builder_data_manager/0.7.18+galaxy1
+data_tables:
+  - bwa_mem_indexes
+params:
+  sequence_id: GCF_057628025.1
+depends_on:
+  all_fasta: "GCF_057628025.1"
+description: BWA-MEM index of rainbow trout (Oncorhynchus mykiss) genome ASM5762802v1 (GCF_057628025.1)
