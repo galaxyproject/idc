@@ -410,7 +410,12 @@ function abort_transaction() {
 
 function publish_transaction() {
     log "Publishing transaction on $REPO"
-    exec_on "cvmfs_server publish -a 'idc-${GIT_COMMIT:0:7}.${DM_STAGE}' -m 'Automated data installation for commit ${GIT_COMMIT}' ${REPO}"
+    # A tag names one revision, and a commit can be published more than once
+    # (a later deploy of the same commit, after another build finished), so
+    # the tag carries the publish time.
+    local tag
+    tag="idc-${GIT_COMMIT:0:7}.${DM_STAGE}-$(date -u +%Y%m%dT%H%M%SZ)"
+    exec_on "cvmfs_server publish -a '${tag}' -m 'Automated data installation for commit ${GIT_COMMIT}' ${REPO}"
     CVMFS_TRANSACTION_UP=false
 }
 
@@ -837,7 +842,15 @@ function do_import_remote() {
         log "Nothing to import"
         PUBLISH=false
     fi
-    $PUBLISH && publish_transaction || abort_transaction
+    # Not `$PUBLISH && publish_transaction || abort_transaction`: bash ignores
+    # set -e inside a function run on the left of || , so a failed publish
+    # would fall through, leave the transaction open and report success. Here
+    # it exits, and trap_handler aborts the transaction.
+    if $PUBLISH; then
+        publish_transaction
+    else
+        abort_transaction
+    fi
     stop_ssh_control
 }
 
